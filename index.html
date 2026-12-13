@@ -61,8 +61,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .alt a:hover,.alt a:focus{background:#5E0303;color:#fff}
 
 /* KAPAK 133–479 */
-.kapak .kap{aspect-ratio:2057/764;overflow:hidden;background:#123}
-.kapak img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.kapak .kap{height:clamp(200px,19vw,250px);overflow:hidden;background:#123}
+.kapak img{width:100%;height:100%;object-fit:cover;object-position:50% 4%;display:block}
 .kunye{right:calc(var(--u)*10);bottom:calc(var(--u)*8);background:rgba(10,20,30,.55);color:#EDE3D2;font-size:11px;padding:3px 8px;border-radius:3px}
 
 /* ROZET BANDI 479–640 */
@@ -164,7 +164,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .sekme.aktif{height:42px;margin-top:6px;font-size:15px}
  .ayrac{display:none}
  .alt{position:fixed;left:8px!important;right:8px;top:auto;transform:none;min-width:0}
- .kapak .kap{height:auto;aspect-ratio:2057/764}
+ .kapak .kap{height:auto;aspect-ratio:2/1}
  .bant{overflow-x:auto;-webkit-overflow-scrolling:touch}
  .bant .kap{width:980px}
  .hikaye .kap{height:auto}
