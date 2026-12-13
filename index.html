@@ -71,12 +71,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rz span{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);top:calc(var(--u)*91);display:block;text-align:center;font:700 calc(var(--u)*15)/1.12 'Playfair Display',Georgia,serif;color:#2B1D16}
 .rz:hover span,.rz:focus span{color:#6E0B0C}
 
-/* HİKÂYE 637–936 */
-.ust-baslik{left:calc(var(--u)*518);top:calc(var(--u)*39);width:calc(var(--u)*360);display:flex;align-items:center;gap:calc(var(--u)*12);font:700 calc(var(--u)*13.2) 'Libre Baskerville',Georgia,serif;letter-spacing:calc(var(--u)*3.4);color:#4A1A1C;white-space:nowrap}
+/* HİKÂYE 637–936: katmanlar ayrı; ağaç %65, çerçeve yığını %55 boyda */
+.hikaye{background:#FBEDE3}
+.hikaye .kap{height:calc(var(--u)*299)}
+.hk-sahne{position:absolute;inset:0}
+.hk-kolaj{left:calc(var(--u)*60);top:calc(var(--u)*100);width:calc(var(--u)*222)}
+.hk-lavanta{left:calc(var(--u)*2);top:calc(var(--u)*22);width:calc(var(--u)*93)}
+.hk-pusula{left:0;top:calc(var(--u)*140);width:calc(var(--u)*140)}
+.hk-agac{left:calc(var(--u)*900);top:calc(var(--u)*58);width:calc(var(--u)*211)}
+.ust-baslik{left:calc(var(--u)*410);top:calc(var(--u)*39);width:calc(var(--u)*360);display:flex;align-items:center;gap:calc(var(--u)*12);font:700 calc(var(--u)*13.2) 'Libre Baskerville',Georgia,serif;letter-spacing:calc(var(--u)*3.4);color:#4A1A1C;white-space:nowrap}
 .ust-baslik:before,.ust-baslik:after{content:"";flex:1;height:1px;background:#6B3A3A}
-.hk-baslik{left:calc(var(--u)*518);top:calc(var(--u)*60);width:calc(var(--u)*362);margin:0;text-align:center;font:italic 700 calc(var(--u)*45)/1.15 'Playfair Display',Georgia,serif;color:#5D090E;white-space:nowrap;letter-spacing:calc(var(--u)*-.3)}
-.hk-metin{left:calc(var(--u)*533);top:calc(var(--u)*124);width:calc(var(--u)*345);margin:0;font-size:calc(var(--u)*16.8);line-height:calc(var(--u)*23.5);color:#1E1716}
-.hk-dugme{left:calc(var(--u)*533);top:calc(var(--u)*215);width:calc(var(--u)*190);height:calc(var(--u)*37);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);border:calc(var(--u)*1.6) solid #6A1A1E;border-radius:calc(var(--u)*8);background:rgba(250,229,210,.6);font:400 calc(var(--u)*18) 'Libre Baskerville',Georgia,serif;color:#5D090E}
+.hk-baslik{left:calc(var(--u)*410);top:calc(var(--u)*60);width:calc(var(--u)*362);margin:0;text-align:center;font:italic 700 calc(var(--u)*45)/1.15 'Playfair Display',Georgia,serif;color:#5D090E;white-space:nowrap;letter-spacing:calc(var(--u)*-.3)}
+.hk-metin{left:calc(var(--u)*425);top:calc(var(--u)*124);width:calc(var(--u)*345);margin:0;font-size:calc(var(--u)*16.8);line-height:calc(var(--u)*23.5);color:#1E1716}
+.hk-dugme{left:calc(var(--u)*425);top:calc(var(--u)*215);width:calc(var(--u)*190);height:calc(var(--u)*37);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);border:calc(var(--u)*1.6) solid #6A1A1E;border-radius:calc(var(--u)*8);background:rgba(250,229,210,.6);font:400 calc(var(--u)*18) 'Libre Baskerville',Georgia,serif;color:#5D090E}
 .hk-dugme svg{width:calc(var(--u)*20);height:calc(var(--u)*14)}
 
 /* KARTLAR 936–1110 */
@@ -96,9 +103,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* SAYILAR 1110–1312 */
 .sayilar .kap{overflow:hidden}
-.sy{top:calc(var(--u)*61);width:calc(var(--u)*140);transform:translateX(-50%);text-align:center;font-family:'Libre Baskerville',Georgia,serif}
-.sy b{display:block;font-size:calc(var(--u)*14.8);line-height:calc(var(--u)*22);color:#2A1D17}
-.sy strong{display:block;font-size:calc(var(--u)*27);line-height:calc(var(--u)*30);color:#6E0B0C}
+.sy-kart{left:calc(var(--u)*262);top:calc(var(--u)*22);width:calc(var(--u)*620);height:calc(var(--u)*118);display:flex;align-items:center;background:linear-gradient(rgba(254,249,243,.82),rgba(251,240,230,.72));border:1px solid rgba(190,150,85,.5);border-radius:calc(var(--u)*12);box-shadow:0 calc(var(--u)*8) calc(var(--u)*22) rgba(90,40,20,.08),inset 0 0 0 calc(var(--u)*4) rgba(255,255,255,.35)}
+.sy{flex:1;text-align:center;padding:0 calc(var(--u)*6);position:relative}
+.sy+.sy:before{content:"";position:absolute;left:0;top:calc(var(--u)*6);bottom:calc(var(--u)*6);width:1px;background:linear-gradient(transparent,#C9A35A 25%,#C9A35A 75%,transparent)}
+.sy svg{width:calc(var(--u)*26);height:calc(var(--u)*26);color:#8A2A25;display:block;margin:0 auto calc(var(--u)*6)}
+.sy b{display:block;font:600 calc(var(--u)*10.8)/1.2 'Source Sans 3',sans-serif;letter-spacing:calc(var(--u)*2.2);text-transform:uppercase;color:#6B5249}
+.sy strong{display:block;margin-top:calc(var(--u)*4);font:400 calc(var(--u)*32)/1 'Playfair Display',Georgia,serif;color:#6E0B0C}
 
 /* Hamburger çekmecesi */
 .cekmece{position:fixed;inset:0;z-index:50;display:none}
@@ -128,9 +138,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .kapak .kap{height:auto;aspect-ratio:2/1}
  .bant{overflow-x:auto;-webkit-overflow-scrolling:touch}
  .bant .kap{width:980px}
- .hikaye .kap{--u:calc(100cqw / 500)}
- .hk-resim{overflow:hidden;aspect-ratio:500/300}
- .hikaye img.zemin{width:calc(100% * 1199 / 500);max-width:none}
+ .hikaye .kap{height:auto}
+ .hk-sahne{position:relative;inset:auto;container-type:inline-size;--u:calc(100cqw / 300);aspect-ratio:300/285;max-width:420px;margin:0 auto}
+ .hk-agac{display:none}
  .hikaye .yazi-blok{position:static;padding:18px 18px 4px}
  .hikaye .yazi-blok>*{position:static;width:auto;transform:none}
  .ust-baslik{font-size:12px;letter-spacing:3px;gap:10px}
@@ -171,7 +181,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </div></section>
 
 <section class="hikaye"><div class="kap">
- <div class="hk-resim"><img class="zemin" src="img/hikaye.webp" alt="" width="2398" height="598"></div>
+ <div class="hk-sahne" aria-hidden="true">
+  <img class="ab hk-kolaj" src="img/hk-kolaj.webp" alt="">
+  <img class="ab hk-lavanta" src="img/hk-lavanta.webp" alt="">
+  <img class="ab hk-pusula" src="img/hk-pusula.webp" alt="">
+  <img class="ab hk-agac" src="img/hk-agac.webp" alt="">
+ </div>
  <div class="yazi-blok">
   <div class="ab ust-baslik">KÖYÜMÜZÜN HİKÂYESİ</div>
   <h2 class="ab hk-baslik">Ocaklı'nın Tarihi</h2>
@@ -188,10 +203,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <section class="sayilar" aria-label="Sayılarla köyümüz"><div class="kap">
  <img class="zemin" src="img/sayi.webp" alt="" width="2398" height="404">
- <div class="ab sy" style="left:calc(var(--u)*330)"><b>Köy Nüfusu</b><strong>—</strong></div>
- <div class="ab sy" style="left:calc(var(--u)*474)"><b>Aile Sayısı</b><strong>—</strong></div>
- <div class="ab sy" style="left:calc(var(--u)*619)"><b>Üyemiz</b><strong>—</strong></div>
- <div class="ab sy" style="left:calc(var(--u)*792);width:calc(var(--u)*170)"><b>Arşivdeki Fotoğraf</b><strong>—</strong></div>
+ <div class="ab sy-kart">
+  <div class="sy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.2c.8-.3 1.6-.4 2.5-.4 2.8 0 5 2.2 5 5"/></svg><b>Köy nüfusu</b><strong>—</strong></div>
+  <div class="sy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg><b>Aile sayısı</b><strong>—</strong></div>
+  <div class="sy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.9 3.1-7 7-7 1.4 0 2.7.4 3.8 1.1M15 18l2 2 4-4"/></svg><b>Üyemiz</b><strong>—</strong></div>
+  <div class="sy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="10" r="1.5"/></svg><b>Arşivdeki fotoğraf</b><strong>—</strong></div>
+ </div>
 </div></section>
 
 </div>
