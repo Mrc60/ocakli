@@ -113,6 +113,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sy strong{display:block;margin-top:calc(var(--u)*4);font:400 max(22px,calc(var(--u)*32))/1 'Playfair Display',Georgia,serif;color:#6E0B0C}
 
 /* KÖYÜMÜZDEN KARELER */
+.tarih{background:#FBEDE3;border-top:1px solid rgba(107,58,58,.25)}
+.tarih .kap{max-width:1199px;margin:0 auto;box-sizing:border-box;padding:calc(var(--u)*26) calc(var(--u)*40) calc(var(--u)*30)}
+.tr-baslik{margin:0 0 calc(var(--u)*14);text-align:center;font:italic 700 calc(var(--u)*38)/1.15 'Playfair Display',Georgia,serif;color:#5D090E}
+.tr-metin{max-width:calc(var(--u)*760);margin:0 auto}
+.tr-metin p{margin:0 0 calc(var(--u)*12);font-size:calc(var(--u)*17.5);line-height:1.6;color:#1E1716;text-align:justify;hyphens:auto}
+.tr-metin p:last-child{margin-bottom:0}
 .kareler{background:#FBEDE3}
 .kareler .kap{max-width:1199px;margin:0 auto;box-sizing:border-box;padding:calc(var(--u)*16) calc(var(--u)*40) calc(var(--u)*24)}
 .kr-ust{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*12);font:700 max(11px,calc(var(--u)*13.2)) 'Libre Baskerville',Georgia,serif;letter-spacing:max(2px,calc(var(--u)*3.4));color:#4A1A1C;white-space:nowrap;margin:0}
@@ -178,6 +184,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .hk-dugme svg{width:20px;height:14px}
  .kartlar .kap{height:auto;padding:14px 12px 18px;display:grid;gap:12px}
  .kart,.kart.k1,.kart.k2,.kart.k3{position:relative;left:auto;top:auto;width:100%}
+ .tarih .kap{padding:22px 18px 22px}
+ .tr-baslik{font-size:30px;margin-bottom:12px}
+ .tr-metin{max-width:none}
+ .tr-metin p{font-size:17px;line-height:1.55;margin-bottom:12px;text-align:left}
  .kareler .kap{padding:18px 12px 20px}
  .kr-gruplar{flex-direction:column;gap:16px}
  .kr-izgara{gap:7px}
@@ -225,7 +235,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="ab ust-baslik">KÖYÜMÜZÜN HİKÂYESİ</div>
   <h2 class="ab hk-baslik">Ocaklı'nın Tarihi</h2>
   <p class="ab hk-metin">Ocaklı'nın dünden bugüne yolculuğu…<br>Köyümüzün adı, insanı, yerleşimi ve<br>geçmişiyle ilgili tüm bilgiler.</p>
-  <a class="ab hk-dugme" href="#">Tarihi İncele <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a>
+  <a class="ab hk-dugme" href="#tarih">Tarihi İncele <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a>
  </div>
  <figure class="ab hk-video"><video id="hkVideo" muted autoplay loop playsinline preload="metadata" poster="img/sela-dik.jpg" aria-label="Ocaklı Çağlayanı akarken"><source src="img/sela-dik.mp4" type="video/mp4"></video></figure>
 </div></section>
@@ -243,6 +253,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="kr-grup"><h3 class="kr-ad">Doğamız</h3><div class="kr-izgara"><button class="kr-foto" data-b="img/koy/vadi-1.webp" data-a="Vadi manzarası"><img src="img/koy/vadi-1-k.webp" alt="Vadi manzarası" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/vadi-2.webp" data-a="Vadi manzarası"><img src="img/koy/vadi-2-k.webp" alt="Vadi manzarası" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/gol-1.webp" data-a="Göl kıyısı"><img src="img/koy/gol-1-k.webp" alt="Göl kıyısı" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/gol-2.webp" data-a="Göl ve güneş"><img src="img/koy/gol-2-k.webp" alt="Göl ve güneş" loading="lazy" draggable="false"></button></div></div>
   <div class="kr-grup tek"><h3 class="kr-ad">Yaylamız</h3><div class="kr-izgara"><button class="kr-foto" data-b="img/koy/yamac-inek.webp" data-a="Yamaçta otlayan inek"><img src="img/koy/yamac-inek-k.webp" alt="Yamaçta otlayan inek" loading="lazy" draggable="false"></button></div></div>
   <div class="kr-grup"><h3 class="kr-ad">Bağımız bahçemiz</h3><div class="kr-izgara"><button class="kr-foto" data-b="img/koy/domates-kasa.webp" data-a="Kasada domatesler"><img src="img/koy/domates-kasa-k.webp" alt="Kasada domatesler" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/domates-dal.webp" data-a="Dalında domatesler"><img src="img/koy/domates-dal-k.webp" alt="Dalında domatesler" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/fasulye-1.webp" data-a="Dalında fasulyeler"><img src="img/koy/fasulye-1-k.webp" alt="Dalında fasulyeler" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/fasulye-2.webp" data-a="Dalında fasulyeler"><img src="img/koy/fasulye-2-k.webp" alt="Dalında fasulyeler" loading="lazy" draggable="false"></button></div></div>
+ </div>
+</div></section>
+
+<section class="tarih" id="tarih" aria-label="Köyümüzün tarihi"><div class="kap">
+ <h2 class="tr-baslik">Köyümüzün tarihi</h2>
+ <div class="tr-metin">
+  <p>Ocaklı, Tokat'ın Pazar ilçesine bağlı bir köydür. Pazar, 19 Haziran 1987'de kabul edilen 3392 sayılı Kanunla ilçe olmuş; kanun 4 Temmuz 1987'de Resmî Gazete'de yayımlanarak yürürlüğe girmiştir. Kanunun ekli listesine göre köyümüz o güne kadar Turhal ilçesinin Pazar bucağına bağlıydı; bu kanunla yeni kurulan Pazar ilçesine bağlandı.</p>
+  <p>1916-1935 yıllarına ait Tokat fetva defterinde köyümüzün adı Munamak olarak geçer.</p>
+  <p>Köyümüzde tarihî bir yerleşim izi de vardır: Ocaklı Göleti kil malzeme saha incelemesinde tespit edilen Ocaklı Yamaç Yerleşimi ve Nekropolü, Sivas Kültür Varlıklarını Koruma Bölge Kurulunun 30 Mayıs 2017 tarihli kararıyla I. derece arkeolojik sit alanı olarak tescil edilmiştir.</p>
+  <p>Köyümüzün sınırları içinde, Pazar ilçe merkezine yaklaşık 7 km uzaklıkta Ocaklı Çağlayanı bulunur. Çağlayanın suyu Akdağ'ın eteklerinden doğar. Çağlayan, coğrafyacıların da incelediği bir doğa varlığıdır; H. İbrahim Zeybek 2000 yılında "Ocaklı Çağlayanı (Pazar-Tokat)" başlıklı bir makale yayımlamıştır.</p>
  </div>
 </div></section>
 
@@ -269,7 +289,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 (function(){
  // Rozetler: tasarımdaki 8 rozetin yeri (merkez x) ve yazısı
  var R=[['ev','Köyümüzün<br>Tarihi'],['agac','Soy<br>Ağacımız'],['foto','Fotoğraflarımız'],['video','Videolar'],['kitap','Anılarımız'],['kazan','Ninemizin<br>Yemekleri'],['el','El Ele<br>Yardımlaşma'],['megafon','Duyurular<br>ve İlanlar']];
- document.getElementById('bant').insertAdjacentHTML('beforeend',R.map(function(r,i){return '<a class="ab rz" href="'+(r[0]=='foto'?'#kareler':'#')+'" style="left:calc(var(--u)*'+(142+i*131.43).toFixed(1)+')"><img src="img/ro-'+r[0]+'.webp" alt=""><span>'+r[1]+'</span></a>';}).join(''));
+ document.getElementById('bant').insertAdjacentHTML('beforeend',R.map(function(r,i){return '<a class="ab rz" href="'+(r[0]=='foto'?'#kareler':r[0]=='ev'?'#tarih':'#')+'" style="left:calc(var(--u)*'+(142+i*131.43).toFixed(1)+')"><img src="img/ro-'+r[0]+'.webp" alt=""><span>'+r[1]+'</span></a>';}).join(''));
 
  // Menü: 6 başlık; eski "Meydan" bölümleri Köyümüz ve Kültür altına dağıtıldı (hiçbiri silinmedi)
  var M=[
