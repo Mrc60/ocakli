@@ -63,8 +63,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* KAPAK 133–479 */
 .kapak .kap{height:clamp(200px,19vw,250px);overflow:hidden;background:#123}
 .kapak img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
-.kapak video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:0;transition:opacity .6s}
-.kapak.oynuyor video{opacity:1}.kapak.oynuyor .kunye{display:none}
 .kunye{right:calc(var(--u)*10);bottom:calc(var(--u)*8);background:rgba(10,20,30,.55);color:#EDE3D2;font-size:11px;padding:3px 8px;border-radius:3px}
 
 /* ROZET BANDI 479–640 */
@@ -80,13 +78,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hk-kolaj{left:calc(var(--u)*60);top:calc(var(--u)*100);width:calc(var(--u)*222)}
 .hk-lavanta{left:calc(var(--u)*2);top:calc(var(--u)*22);width:calc(var(--u)*93)}
 .hk-pusula{left:0;top:calc(var(--u)*140);width:calc(var(--u)*140)}
-.hk-agac{left:calc(var(--u)*900);top:calc(var(--u)*58);width:calc(var(--u)*211)}
-.ust-baslik{left:calc(var(--u)*410);top:calc(var(--u)*39);width:calc(var(--u)*360);display:flex;align-items:center;gap:calc(var(--u)*12);font:700 calc(var(--u)*13.2) 'Libre Baskerville',Georgia,serif;letter-spacing:calc(var(--u)*3.4);color:#4A1A1C;white-space:nowrap}
+.hk-agac{left:calc(var(--u)*800);top:calc(var(--u)*58);width:calc(var(--u)*211)}
+.ust-baslik{left:calc(var(--u)*360);top:calc(var(--u)*39);width:calc(var(--u)*360);display:flex;align-items:center;gap:calc(var(--u)*12);font:700 calc(var(--u)*13.2) 'Libre Baskerville',Georgia,serif;letter-spacing:calc(var(--u)*3.4);color:#4A1A1C;white-space:nowrap}
 .ust-baslik:before,.ust-baslik:after{content:"";flex:1;height:1px;background:#6B3A3A}
-.hk-baslik{left:calc(var(--u)*410);top:calc(var(--u)*60);width:calc(var(--u)*362);margin:0;text-align:center;font:italic 700 calc(var(--u)*45)/1.15 'Playfair Display',Georgia,serif;color:#5D090E;white-space:nowrap;letter-spacing:calc(var(--u)*-.3)}
-.hk-metin{left:calc(var(--u)*425);top:calc(var(--u)*124);width:calc(var(--u)*345);margin:0;font-size:calc(var(--u)*16.8);line-height:calc(var(--u)*23.5);color:#1E1716}
-.hk-dugme{left:calc(var(--u)*425);top:calc(var(--u)*215);width:calc(var(--u)*190);height:calc(var(--u)*37);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);border:calc(var(--u)*1.6) solid #6A1A1E;border-radius:calc(var(--u)*8);background:rgba(250,229,210,.6);font:400 calc(var(--u)*18) 'Libre Baskerville',Georgia,serif;color:#5D090E}
+.hk-baslik{left:calc(var(--u)*360);top:calc(var(--u)*60);width:calc(var(--u)*362);margin:0;text-align:center;font:italic 700 calc(var(--u)*45)/1.15 'Playfair Display',Georgia,serif;color:#5D090E;white-space:nowrap;letter-spacing:calc(var(--u)*-.3)}
+.hk-metin{left:calc(var(--u)*375);top:calc(var(--u)*124);width:calc(var(--u)*345);margin:0;font-size:calc(var(--u)*16.8);line-height:calc(var(--u)*23.5);color:#1E1716}
+.hk-dugme{left:calc(var(--u)*375);top:calc(var(--u)*215);width:calc(var(--u)*190);height:calc(var(--u)*37);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);border:calc(var(--u)*1.6) solid #6A1A1E;border-radius:calc(var(--u)*8);background:rgba(250,229,210,.6);font:400 calc(var(--u)*18) 'Libre Baskerville',Georgia,serif;color:#5D090E}
 .hk-dugme svg{width:calc(var(--u)*20);height:calc(var(--u)*14)}
+.hk-video{left:calc(var(--u)*1030);top:calc(var(--u)*17);width:calc(var(--u)*148);aspect-ratio:9/16;margin:0;padding:calc(var(--u)*4);background:#FFF8EE;border:1px solid rgba(190,150,85,.7);border-radius:calc(var(--u)*6);box-shadow:0 calc(var(--u)*8) calc(var(--u)*20) rgba(70,35,15,.22)}
+.hk-video video{display:block;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--u)*3);background:#cbb}
 
 /* KARTLAR 936–1110 */
 .kartlar .kap{height:calc(var(--u)*174)}
@@ -143,6 +143,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .hikaye .kap{height:auto}
  .hk-sahne{position:relative;inset:auto;container-type:inline-size;--u:calc(100cqw / 300);aspect-ratio:300/285;max-width:420px;margin:0 auto}
  .hk-agac{display:none}
+ .hk-video{position:static;display:block;width:min(62vw,250px);margin:18px auto 6px;padding:5px;border-radius:8px;box-shadow:0 8px 20px rgba(70,35,15,.22)}
+ .hk-video video{border-radius:4px}
  .hikaye .yazi-blok{position:static;padding:18px 18px 4px}
  .hikaye .yazi-blok>*{position:static;width:auto;transform:none}
  .ust-baslik{font-size:12px;letter-spacing:3px;gap:10px}
@@ -175,7 +177,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <section class="kapak"><div class="kap">
  <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Ocakl%C4%B1_%C3%A7a%C4%9Flayan%C4%B1.png" alt="Ocaklı Çağlayanı">
- <video id="kapakVideo" muted autoplay loop playsinline preload="auto" aria-hidden="true"><source src="img/sela.mp4" type="video/mp4"></video>
  <div class="ab kunye">Fotoğraf: 3.Nurcan, 2019 · CC BY-SA 4.0 · Wikimedia Commons</div>
 </div></section>
 
@@ -196,6 +197,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <p class="ab hk-metin">Ocaklı'nın dünden bugüne yolculuğu…<br>Köyümüzün adı, insanı, yerleşimi ve<br>geçmişiyle ilgili tüm bilgiler.</p>
   <a class="ab hk-dugme" href="#">Tarihi İncele <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a>
  </div>
+ <figure class="ab hk-video"><video id="hkVideo" muted autoplay loop playsinline preload="metadata" poster="img/sela-dik.jpg" aria-label="Ocaklı Çağlayanı akarken"><source src="img/sela-dik.mp4" type="video/mp4"></video></figure>
 </div></section>
 
 <section class="kartlar"><div class="kap">
@@ -251,10 +253,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  ma.onclick=function(){ck.classList.add('acik');ma.setAttribute('aria-expanded','true');};
  ck.querySelectorAll('[data-kapat]').forEach(function(x){x.onclick=function(){ck.classList.remove('acik');ma.setAttribute('aria-expanded','false');};});
 })();
-(function(){var v=document.getElementById('kapakVideo');if(!v)return;
- if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.remove();return;}
- v.addEventListener('playing',function(){v.parentNode.parentNode.classList.add('oynuyor');});
- v.addEventListener('error',function(){v.parentNode.parentNode.classList.remove('oynuyor');},true);
+(function(){var v=document.getElementById('hkVideo');if(!v)return;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();return;}
  var p=v.play();if(p&&p.catch)p.catch(function(){});})();
 </script>
 </body>
