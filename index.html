@@ -69,19 +69,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .serit .kap{display:flex;align-items:center;gap:8px;padding-top:22px;padding-bottom:22px}
 .kaydir{flex:none;width:44px;height:64px;display:grid;place-items:center;color:var(--altin)}
 .kaydir:hover{color:var(--altin2)}
-.raf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;padding:4px 2px}
+.raf{display:flex;gap:12px;justify-content:space-between;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;padding:4px 2px}
 .raf::-webkit-scrollbar{display:none}
-.rozet{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transition:transform .2s}
+.rozet{flex:1 1 0;min-width:112px;max-width:150px;scroll-snap-align:start;text-decoration:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transition:transform .2s}
 .rozet:hover{transform:translateY(-4px)}
 .rozet .dis{clip-path:polygon(28% 0,72% 0,100% 18%,100% 82%,72% 100%,28% 100%,0 82%,0 18%);background:linear-gradient(160deg,var(--altin2),var(--altin) 45%,#9C7A3A);padding:4px}
 .rozet .ic{clip-path:polygon(28% 0,72% 0,100% 18%,100% 82%,72% 100%,28% 100%,0 82%,0 18%);background:var(--bordo);padding:3px}
-.rozet .yuz{clip-path:polygon(28% 0,72% 0,100% 18%,100% 82%,72% 100%,28% 100%,0 82%,0 18%);background:radial-gradient(circle at 50% 35%,#FFF9EE,#F1E2C6);height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 8px;text-align:center;color:var(--bordo)}
+.rozet .yuz{clip-path:polygon(28% 0,72% 0,100% 18%,100% 82%,72% 100%,28% 100%,0 82%,0 18%);background:radial-gradient(circle at 50% 35%,#FFF9EE,#F1E2C6);height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 8px;text-align:center;color:var(--bordo)}
+.rozet .yuz img{width:92px;height:auto;margin-top:-4px}
 .rozet .yuz span{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.15;color:var(--murekkep)}
 
 /* HİKÂYE */
+.kolaj img{display:block;width:115%;max-width:none;height:auto;margin-left:-8%}
+.kolaj small{display:block;font-size:11px;color:var(--gri);text-align:center;margin-top:-6px}
 .hikaye{padding:56px 0 40px}
 .hikaye .kap{display:grid;grid-template-columns:1.05fr 1.15fr .9fr;gap:28px;align-items:center}
-.kolaj{position:relative;min-height:320px}
+
 .cerceve{position:absolute;background:#FFFBF2;padding:10px 10px 12px;box-shadow:0 10px 24px rgba(42,30,26,.25);border:1px solid #E5D3B3}
 .cerceve.arka{left:6%;top:12px;width:74%;height:220px;transform:rotate(-6deg);display:grid;place-items:center;color:var(--gri);font-size:14px;text-align:center;background:repeating-linear-gradient(45deg,#F6EAD5 0 10px,#F1E3CA 10px 20px)}
 .cerceve.on{right:0;top:44px;width:78%;transform:rotate(3deg)}
@@ -94,15 +97,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hikaye p{margin:0 0 22px;font-size:18px;max-width:28em}
 .dugme{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--bordo);border-radius:6px;color:var(--bordo);font-family:var(--serif);font-weight:700;font-size:19px;text-decoration:none;background:var(--krem2)}
 .dugme:hover{background:var(--bordo);color:#fff}
-.agac{width:100%;height:auto;max-height:300px}
+.agac{display:block;width:118%;max-width:none;height:auto;margin-left:-4%}
 
 /* BÜYÜK KARTLAR */
 .kartlar{padding:8px 0 48px}
 .kartlar .kap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.kart{display:grid;grid-template-columns:1fr 1fr;min-height:190px;border-radius:10px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 10px 24px rgba(42,30,26,.22);transition:transform .2s}
+.kart{display:grid;grid-template-columns:1.05fr 1fr;min-height:190px;border-radius:10px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 10px 24px rgba(42,30,26,.22);transition:transform .2s}
 .kart:hover{transform:translateY(-3px)}
 .kart.bordo{background:var(--bordo)}.kart.lacivert{background:var(--lacivert)}
-.resim-yeri{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--altin2);font-size:13px;text-align:center;padding:10px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 12px,rgba(255,255,255,.02) 12px 24px);border-right:1px solid rgba(226,200,141,.35)}
+.resim{position:relative;overflow:hidden}.resim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eski-resim-yeri{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--altin2);font-size:13px;text-align:center;padding:10px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 12px,rgba(255,255,255,.02) 12px 24px);border-right:1px solid rgba(226,200,141,.35)}
 .kart .metin{padding:18px 18px 16px;display:flex;flex-direction:column}
 .kart h3{margin:0 0 8px;font-family:var(--serif);font-weight:700;font-size:clamp(24px,2.4vw,30px);line-height:1.05}
 .kart p{margin:0;font-size:15px;color:#EADFCB;line-height:1.4}
@@ -118,14 +122,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gun-no{font-family:var(--serif);font-weight:800;font-size:52px;line-height:1;color:var(--bordo)}
 
 /* SAYILAR */
-.sayilar{position:relative;padding:28px 0 120px;overflow:hidden}
-.sayilar .daglar{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px}
-.sayilar ul{position:relative;list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px}
+.sayilar{position:relative;padding:34px 0 70px;overflow:hidden;min-height:220px}
+.sayilar .daglar{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:.85}
+.sayilar ul{position:relative;z-index:1;background:rgba(245,236,221,.82);border-radius:10px;list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px}
 .sayilar li{text-align:center;padding:8px 12px;color:var(--bordo)}
 .sayilar li+li{border-left:1px solid #C9B593}
 .sayilar span{display:block;font-family:var(--serif);font-weight:700;font-size:16px;color:var(--murekkep);margin-top:4px}
 .sayilar b{display:block;font-family:var(--serif);font-weight:800;font-size:34px;line-height:1.1}
-.sayilar .not{position:relative;padding:0 20px;text-align:center;font-size:14px;color:var(--gri);margin:14px 0 0}
+.sayilar .not{position:relative;z-index:1;padding:0 20px;text-align:center;font-size:14px;color:var(--gri);margin:14px 0 0}
 
 /* ALT */
 footer{background:var(--lacivert2);color:#DCD3C2;border-top:3px solid var(--altin)}
@@ -169,7 +173,8 @@ footer a:hover{color:#fff}
  .giris{padding:0 6px}
  .hikaye{padding:36px 0 28px}
  .hikaye .kap{grid-template-columns:1fr}
- .kolaj{min-height:290px;max-width:420px;width:100%;margin:0 auto}
+ .kolaj{max-width:460px;width:100%;margin:0 auto}
+ .kolaj img{width:100%;margin-left:0}
  .kaydir{display:none}
  .rozet{flex-basis:118px}
  .rozet .yuz{height:128px}
@@ -237,23 +242,9 @@ footer a:hover{color:#fff}
 
  <section class="hikaye">
   <div class="kap">
-   <div class="kolaj" aria-hidden="true">
-    <div class="cerceve arka">Eski köy fotoğrafı<br>eklenecek</div>
-    <div class="cerceve on">
-     <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Ocakl%C4%B1_%C3%A7a%C4%9Flayan%C4%B1.png" alt="">
-     <small>Ocaklı Çağlayanı · 3.Nurcan, 2019, CC BY-SA 4.0</small>
-    </div>
-    <svg class="pusula" viewBox="0 0 132 150">
-     <defs><radialGradient id="pirinc" cx="40%" cy="35%"><stop offset="0" stop-color="#F3D99B"/><stop offset=".6" stop-color="#B98A3E"/><stop offset="1" stop-color="#7A5420"/></radialGradient></defs>
-     <circle cx="66" cy="12" r="8" fill="none" stroke="url(#pirinc)" stroke-width="4"/>
-     <rect x="59" y="18" width="14" height="10" rx="2" fill="url(#pirinc)"/>
-     <circle cx="66" cy="86" r="60" fill="url(#pirinc)"/>
-     <circle cx="66" cy="86" r="50" fill="#FBF3E2" stroke="#7A5420" stroke-width="1.5"/>
-     <circle cx="66" cy="86" r="42" fill="none" stroke="#C9A35A" stroke-width=".8"/>
-     <g font-family="Playfair Display, serif" font-weight="700" font-size="11" fill="#2A1E1A" text-anchor="middle"><text x="66" y="52">K</text><text x="66" y="128">G</text><text x="27" y="90">B</text><text x="105" y="90">D</text></g>
-     <path d="M66 54l7 32-7-4-7 4z" fill="#7B1C24"/><path d="M66 118l7-32-7 4-7-4z" fill="#14233B"/>
-     <circle cx="66" cy="86" r="3.5" fill="#C9A35A" stroke="#7A5420"/>
-    </svg>
+   <div class="kolaj">
+    <img src="img/kolaj.webp" alt="Eski fotoğraf yığını, pusula ve lavanta; öndeki fotoğraf Ocaklı Çağlayanı" width="1000" height="560">
+    <small>Öndeki fotoğraf: Ocaklı Çağlayanı · 3.Nurcan, 2019, CC BY-SA 4.0</small>
    </div>
    <div>
     <div class="ust-baslik">KÖYÜMÜZÜN HİKÂYESİ</div>
@@ -262,19 +253,7 @@ footer a:hover{color:#fff}
     <a class="dugme" href="#">Tarihi İncele <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
    </div>
    <div class="agac-kutu" aria-hidden="true">
-    <svg class="agac" viewBox="0 0 300 280" fill="none" stroke="#3A2C25" stroke-linecap="round" stroke-linejoin="round">
-     <defs><pattern id="tarama" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v5" stroke="#3A2C25" stroke-width=".7"/></pattern></defs>
-     <g stroke-width="1.1">
-      <path d="M146 252c4-38 4-74-4-110M158 252c-2-40 2-78 10-112" stroke-width="2.2"/>
-      <path d="M146 252c-12 3-26 4-38 2M160 252c12 2 28 3 42 0M150 236v14M154 230v18" />
-      <path d="M146 170c-22-10-44-14-70-8M146 150c-10-22-28-34-52-40M154 158c24-12 48-16 74-10M166 136c12-24 32-36 58-40M156 126c-2-26 2-46 10-64"/>
-      <g fill="url(#tarama)" stroke-width=".9"><circle cx="170" cy="41" r="17"/><circle cx="208" cy="47" r="15"/><circle cx="176" cy="48" r="13"/><circle cx="83" cy="49" r="18"/><circle cx="102" cy="51" r="16"/><circle cx="121" cy="57" r="16"/><circle cx="119" cy="61" r="14"/><circle cx="212" cy="64" r="12"/><circle cx="142" cy="65" r="19"/><circle cx="106" cy="69" r="15"/><circle cx="79" cy="72" r="15"/><circle cx="189" cy="73" r="14"/><circle cx="194" cy="74" r="17"/><circle cx="169" cy="74" r="16"/><circle cx="85" cy="77" r="13"/><circle cx="78" cy="78" r="18"/><circle cx="88" cy="80" r="19"/><circle cx="50" cy="80" r="18"/><circle cx="136" cy="85" r="17"/><circle cx="138" cy="85" r="18"/><circle cx="172" cy="85" r="15"/><circle cx="131" cy="86" r="12"/><circle cx="152" cy="98" r="12"/><circle cx="149" cy="102" r="14"/><circle cx="175" cy="104" r="13"/><circle cx="225" cy="104" r="12"/><circle cx="123" cy="105" r="12"/><circle cx="170" cy="108" r="17"/><circle cx="225" cy="114" r="11"/><circle cx="249" cy="115" r="13"/><circle cx="174" cy="115" r="13"/><circle cx="224" cy="118" r="14"/><circle cx="177" cy="119" r="13"/><circle cx="131" cy="120" r="16"/><circle cx="204" cy="120" r="11"/><circle cx="188" cy="120" r="14"/><circle cx="162" cy="122" r="14"/><circle cx="95" cy="123" r="12"/><circle cx="59" cy="124" r="12"/><circle cx="203" cy="125" r="17"/><circle cx="93" cy="132" r="19"/><circle cx="195" cy="133" r="11"/><circle cx="135" cy="136" r="16"/><circle cx="158" cy="141" r="16"/><circle cx="83" cy="143" r="19"/><circle cx="165" cy="146" r="19"/></g>
-      <g fill="#F5ECDD" stroke="none"><circle cx="167" cy="37" r="10"/><circle cx="80" cy="45" r="10"/><circle cx="116" cy="57" r="7"/><circle cx="103" cy="65" r="8"/><circle cx="191" cy="70" r="9"/><circle cx="75" cy="74" r="10"/><circle cx="133" cy="81" r="9"/><circle cx="128" cy="82" r="6"/><circle cx="172" cy="100" r="7"/><circle cx="167" cy="104" r="9"/><circle cx="171" cy="111" r="7"/><circle cx="128" cy="116" r="9"/><circle cx="159" cy="118" r="8"/><circle cx="200" cy="121" r="9"/><circle cx="132" cy="132" r="9"/><circle cx="162" cy="142" r="10"/></g>
-     </g>
-     <g stroke-width="1.2"><path d="M30 250l34-24 34 24z" fill="url(#tarama)"/><path d="M38 250v26h52v-26"/><path d="M58 276v-14h12v14M44 258h8v8h-8z"/></g>
-     <path d="M6 276c40-6 90-8 140-6s100 6 148 2" stroke-width="1.4"/>
-     <path d="M20 270h6M110 268h8M200 270h10M250 272h6M226 264h4" stroke-width="1"/>
-    </svg>
+    <img class="agac" src="img/gravur.webp" alt="" width="530" height="500">
    </div>
   </div>
  </section>
@@ -282,15 +261,15 @@ footer a:hover{color:#fff}
  <section class="kartlar" aria-label="Öne çıkanlar">
   <div class="kap">
    <a class="kart bordo" href="#">
-    <div class="resim-yeri"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="6" width="26" height="34" rx="2"/><path d="M14 14h14M14 20h14M14 26h10"/><path d="M34 14h6v28H14v-2"/></svg>Fotoğraf eklenecek</div>
+    <div class="resim"><img src="img/kart-belge.webp" alt="Eski deri ciltli kitaplar" loading="lazy"></div>
     <div class="metin"><h3>Eski Belgeler</h3><p>Köyden kalan kâğıtlar, mektuplar ve eski kayıtlar.</p><span class="yuvarlak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></div>
    </a>
    <a class="kart lacivert" href="#">
-    <div class="resim-yeri"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="14" r="5"/><circle cx="32" cy="14" r="5"/><path d="M6 30c1-6 5-9 10-9s9 3 10 9M22 30c1-6 5-9 10-9s9 3 10 9"/><path d="M24 34v8M14 42h20"/></svg>Fotoğraf eklenecek</div>
+    <div class="resim"><img src="img/kart-aile.webp" alt="Eski fotoğraf yığını içinde ağaç gravürü" loading="lazy"></div>
     <div class="metin"><h3>Aile ve Soy</h3><p>Ailelerimiz, soy ağacımız ve akrabalık bağlarımız.</p><span class="yuvarlak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></div>
    </a>
    <a class="kart bordo" href="#">
-    <div class="resim-yeri"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 22h32v6c0 7-6 12-16 12S8 35 8 28z"/><path d="M4 22h40M18 22v-3h12v3"/><path d="M18 14c-2-3 2-5 0-8M24 14c-2-3 2-5 0-8M30 14c-2-3 2-5 0-8"/></svg>Fotoğraf eklenecek</div>
+    <div class="resim"><img src="img/kart-yemek.webp" alt="Bakır tencere" loading="lazy"></div>
     <div class="metin"><h3>Ninemizin Yemekleri</h3><p>Köy mutfağımız unutulmasın; tarifler yapanın adıyla.</p><span class="yuvarlak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></div>
    </a>
   </div>
@@ -312,10 +291,7 @@ footer a:hover{color:#fff}
    <li><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="8" width="26" height="20" rx="2" transform="rotate(-6 17 18)"/><rect x="12" y="6" width="24" height="20" rx="2"/><path d="M14 23l6-7 5 5 3-3 6 5"/><circle cx="29" cy="12" r="2"/></svg><span>Arşivdeki fotoğraf</span><b>—</b></li>
   </ul>
   <p class="not">Sayılar sitedeki kayıtlardan kendiliğinden gelir; kayıt girilene kadar “—” görünür.</p>
-  <svg class="daglar" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
-   <path d="M0 150V96l80-30 70 22 110-58 90 40 80-24 120 54 90-46 110 30 90-36 110 44 90-22 160 40v80z" fill="#14233B" opacity=".12"/>
-   <path d="M0 150v-34l120-26 100 22 140-40 120 34 110-18 130 30 120-26 130 20 130-12 100 20v30z" fill="#14233B" opacity=".2"/>
-  </svg>
+  <img class="daglar" src="img/dag.webp" alt="">
  </section>
 </main>
 
@@ -327,6 +303,7 @@ footer a:hover{color:#fff}
   <div><h4>Uygulama</h4><a href="#">Ocaklı'yı telefonuna yükle</a><a href="#">Bildirimleri aç</a></div>
  </div>
  <div class="telif">Ocaklı Köyü · köyümüzün dijital hafızası</div>
+ <div class="telif" style="font-size:12px;opacity:.8">Görsel kaynakları: Ocaklı Çağlayanı fotoğrafı 3.Nurcan, 2019, CC BY-SA 4.0, Wikimedia Commons. Süs resimleri (simgeler, kitaplar, tencere, gravür, dağlar) TEK1'in verdiği tasarım örneğinden alındı; köyü göstermez.</div>
 </footer>
 
 <script>
@@ -343,7 +320,7 @@ footer a:hover{color:#fff}
  };
  var rozetler=[['Köyümüzün Tarihi','ev'],['Soy Ağacımız','agac'],['Fotoğraflarımız','foto'],['Videolar','video'],['Anılarımız','kitap'],['Ninemizin Yemekleri','kazan'],['El Ele Yardımlaşma','el'],['Duyurular ve İlanlar','megafon']];
  var raf=document.getElementById('raf');
- raf.innerHTML=rozetler.map(function(r){return '<a class="rozet" href="#"><div class="dis"><div class="ic"><div class="yuz"><svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[r[1]]+'</svg><span>'+r[0]+'</span></div></div></div></a>';}).join('');
+ raf.innerHTML=rozetler.map(function(r){return '<a class="rozet" href="#"><div class="dis"><div class="ic"><div class="yuz"><img src="img/r-'+r[1]+'.webp" alt="" width="92" height="62"><span>'+r[0]+'</span></div></div></div></a>';}).join('');
  document.querySelectorAll('.kaydir').forEach(function(b){b.onclick=function(){raf.scrollBy({left:+b.dataset.yon*raf.clientWidth*.8,behavior:'smooth'});};});
 
  // 20 bölüm, 6 menü
