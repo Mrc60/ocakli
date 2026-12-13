@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ROZET BANDI 479–640 */
 .rz{top:calc(var(--u)*5);width:calc(var(--u)*124);height:calc(var(--u)*150);transform:translateX(-50%);border-radius:calc(var(--u)*14)}
 .rz img{position:absolute;left:50%;top:calc(var(--u)*23);width:calc(var(--u)*86);height:calc(var(--u)*54);transform:translateX(-50%);object-fit:contain;object-position:50% 50%}
-.rz span{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);top:calc(var(--u)*89);height:calc(var(--u)*36);display:flex;align-items:center;justify-content:center;text-align:center;font:700 calc(var(--u)*15)/1.12 'Playfair Display',Georgia,serif;color:#2B1D16}
+.rz span{position:absolute;left:calc(var(--u)*9);right:calc(var(--u)*9);top:calc(var(--u)*89);height:calc(var(--u)*36);letter-spacing:calc(var(--u)*-.2);display:flex;align-items:center;justify-content:center;text-align:center;font:700 calc(var(--u)*13.8)/1.14 'Playfair Display',Georgia,serif;color:#2B1D16}
 .rz:hover span,.rz:focus span{color:#6E0B0C}
 
 /* HİKÂYE 637–936: katmanlar ayrı; ağaç %65, çerçeve yığını %55 boyda */
@@ -222,7 +222,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 (function(){
  // Rozetler: tasarımdaki 8 rozetin yeri (merkez x) ve yazısı
  var R=[['ev','Köyümüzün<br>Tarihi'],['agac','Soy<br>Ağacımız'],['foto','Fotoğraflarımız'],['video','Videolar'],['kitap','Anılarımız'],['kazan','Ninemizin<br>Yemekleri'],['el','El Ele<br>Yardımlaşma'],['megafon','Duyurular<br>ve İlanlar']];
- document.getElementById('bant').insertAdjacentHTML('beforeend',R.map(function(r,i){return '<a class="ab rz" href="#" style="left:calc(var(--u)*'+(105+i*131.43).toFixed(1)+')"><img src="img/ro-'+r[0]+'.webp" alt=""><span>'+r[1]+'</span></a>';}).join(''));
+ document.getElementById('bant').insertAdjacentHTML('beforeend',R.map(function(r,i){return '<a class="ab rz" href="#" style="left:calc(var(--u)*'+(142+i*131.43).toFixed(1)+')"><img src="img/ro-'+r[0]+'.webp" alt=""><span>'+r[1]+'</span></a>';}).join(''));
 
  // Menü: 6 başlık; eski "Meydan" bölümleri Köyümüz ve Kültür altına dağıtıldı (hiçbiri silinmedi)
  var M=[
