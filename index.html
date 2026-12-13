@@ -1103,7 +1103,7 @@ render();if(GERCEK)kYukle();tickClock();loadWx();setInterval(loadWx,30*60*1000);
 }
 </script>
 <script>
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 if(!(window.AYAR&&AYAR.supabaseAdres)){const u=document.createElement('div');u.className='kurulum-uyari';u.textContent='Kurulum henüz bitmedi: site örnek verilerle çalışıyor.';document.body.prepend(u)}
 </script>
 </body>
