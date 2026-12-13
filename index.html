@@ -116,7 +116,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .menu .kap{height:48px;overflow-x:auto;overflow-y:hidden;--u:0.9px;scrollbar-width:none}
  .menu ul.ust-liste{display:flex;width:max-content;height:100%;padding:0 6px}
  .menu ul.ust-liste>li{position:relative}
- .sekme,.sekme.aktif{position:relative;left:auto;transform:none;padding:0 14px;font-size:15px;width:auto;top:0;height:100%}
+ .sekme,.sekme.aktif{position:relative;left:auto!important;transform:none;padding:0 14px;font-size:15px;width:auto;top:0;height:100%}
  .sekme.aktif{height:42px;margin-top:6px;font-size:15px}
  .ayrac{display:none}
  .alt{position:fixed;left:8px!important;right:8px;top:auto;transform:none;min-width:0}
@@ -124,7 +124,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .bant{overflow-x:auto;-webkit-overflow-scrolling:touch}
  .bant .kap{width:980px}
  .hikaye .kap{--u:calc(100cqw / 500)}
- .hikaye .kap{overflow:hidden;aspect-ratio:500/300}
+ .hk-resim{overflow:hidden;aspect-ratio:500/300}
  .hikaye img.zemin{width:calc(100% * 1199 / 500);max-width:none}
  .hikaye .yazi-blok{position:static;padding:18px 18px 4px}
  .hikaye .yazi-blok>*{position:static;width:auto;transform:none}
@@ -166,7 +166,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </div></section>
 
 <section class="hikaye"><div class="kap">
- <img class="zemin" src="img/hikaye.webp" alt="" width="2398" height="598">
+ <div class="hk-resim"><img class="zemin" src="img/hikaye.webp" alt="" width="2398" height="598"></div>
  <div class="yazi-blok">
   <div class="ab ust-baslik">KÖYÜMÜZÜN HİKÂYESİ</div>
   <h2 class="ab hk-baslik">Ocaklı'nın Tarihi</h2>
@@ -177,7 +177,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <section class="kartlar"><div class="kap">
  <a class="kart k1" href="#"><img src="img/kart1.webp" alt="" width="680" height="344"><div class="yazi"><h3>Eski<br>Belgeler</h3><p>Köyden seçme belgeler, kayıtlar ve yazışmalar.</p></div></a>
- <a class="kart k2" href="#"><img src="img/kart2.webp" alt="" width="672" height="344"><div class="yazi"><h3>Aile ve<br>Soy</h3><p>Ailelerimiz, soy ağacımız ve akrabalık bağlarımız.</p></div></a>
+ <a class="kart k2" href="#"><img src="img/kart2.webp" alt="" width="672" height="344"><div class="yazi"><h3>Aile ve<br>Soy</h3><p>Ailelerimiz ve soy ağacımız.</p></div></a>
  <a class="kart k3" href="#"><img src="img/kart3.webp" alt="" width="854" height="344"><div class="yazi"><h3>Ninemizin<br>Yemekleri</h3><p>Köy mutfağımızın unutulmaz tatları.</p></div></a>
 </div></section>
 
@@ -199,7 +199,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <script>
 (function(){
  // Rozetler: tasarımdaki 8 rozetin yeri (merkez x) ve yazısı
- var R=[[105,'Köyümüzün<br>Tarihi'],[237,'Soy<br>Ağacımız'],[370,'Fotoğraflarımız'],[502,'Videolar'],[630,'Anılarımız'],[763,'Ninemizin<br>Yemekleri'],[893,'El Ele<br>Yardımlaşma'],[1025,'Duyurular<br>ve İlanlar']];
+ var R=[[105,'Köyümüzün<br>Tarihi'],[237,'Soy<br>Ağacımız'],[370,'<i style="font-style:normal;font-size:93%">Fotoğraflarımız</i>'],[502,'Videolar'],[630,'Anılarımız'],[763,'Ninemizin<br>Yemekleri'],[893,'El Ele<br>Yardımlaşma'],[1025,'Duyurular<br>ve İlanlar']];
  document.getElementById('bant').insertAdjacentHTML('beforeend',R.map(function(r){return '<a class="ab rz" href="#" style="left:calc(var(--u)*'+r[0]+')"><span>'+r[1]+'</span></a>';}).join(''));
 
  // Menü: 6 başlık; eski "Meydan" bölümleri Köyümüz ve Kültür altına dağıtıldı (hiçbiri silinmedi)
