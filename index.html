@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cerceve.arka{left:6%;top:12px;width:74%;height:220px;transform:rotate(-6deg);display:grid;place-items:center;color:var(--gri);font-size:14px;text-align:center;background:repeating-linear-gradient(45deg,#F6EAD5 0 10px,#F1E3CA 10px 20px)}
 .cerceve.on{right:0;top:44px;width:78%;transform:rotate(3deg)}
 .cerceve.on img{display:block;width:100%;height:200px;object-fit:cover;object-position:50% 45%;filter:sepia(.35) contrast(1.05)}
-.cerceve.on small{display:block;font-size:11px;color:var(--gri);margin-top:6px;line-height:1.3}
+.cerceve.on small{display:block;text-align:right;font-size:11px;color:var(--gri);margin-top:6px;line-height:1.3}
 .pusula{position:absolute;left:-4px;bottom:-8px;width:132px;height:150px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3))}
 .ust-baslik{display:flex;align-items:center;gap:12px;color:var(--bordo);font-weight:700;font-size:14px;letter-spacing:.32em}
 .ust-baslik::before,.ust-baslik::after{content:"";height:1px;width:34px;background:var(--bordo)}
@@ -125,7 +125,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sayilar li+li{border-left:1px solid #C9B593}
 .sayilar span{display:block;font-family:var(--serif);font-weight:700;font-size:16px;color:var(--murekkep);margin-top:4px}
 .sayilar b{display:block;font-family:var(--serif);font-weight:800;font-size:34px;line-height:1.1}
-.sayilar .not{position:relative;text-align:center;font-size:14px;color:var(--gri);margin:14px 0 0}
+.sayilar .not{position:relative;padding:0 20px;text-align:center;font-size:14px;color:var(--gri);margin:14px 0 0}
 
 /* ALT */
 footer{background:var(--lacivert2);color:#DCD3C2;border-top:3px solid var(--altin)}
@@ -176,6 +176,7 @@ footer a:hover{color:#fff}
  .sayilar ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
  .sayilar li:nth-child(3){border-left:0}
  footer .kap{grid-template-columns:1fr}
+ .kunye{top:10px;bottom:auto;font-size:11px}
 }
 @media (min-width:761px){.sadece-tel{display:none}}
 </style>
@@ -264,14 +265,11 @@ footer a:hover{color:#fff}
     <svg class="agac" viewBox="0 0 300 280" fill="none" stroke="#3A2C25" stroke-linecap="round" stroke-linejoin="round">
      <defs><pattern id="tarama" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v5" stroke="#3A2C25" stroke-width=".7"/></pattern></defs>
      <g stroke-width="1.1">
-      <path d="M150 250c4-40 2-80-6-118M158 250c-2-42 2-84 12-120" stroke-width="2"/>
-      <path d="M146 250c-10 2-24 4-36 2M160 250c12 2 26 3 40 0" />
-      <path d="M146 160c-20-10-40-14-62-10M146 140c-8-22-26-34-48-40M152 150c22-12 44-16 70-12M166 128c10-24 30-36 54-42M156 118c-2-24 2-44 10-62"/>
-      <g fill="url(#tarama)">
-       <circle cx="80" cy="140" r="26"/><circle cx="104" cy="104" r="30"/><circle cx="150" cy="70" r="36"/><circle cx="200" cy="96" r="32"/><circle cx="228" cy="134" r="26"/><circle cx="130" cy="112" r="24"/><circle cx="176" cy="122" r="26"/>
-      </g>
-      <g fill="#F5ECDD"><circle cx="118" cy="66" r="20"/><circle cx="186" cy="58" r="22"/><circle cx="62" cy="116" r="16"/><circle cx="246" cy="108" r="16"/></g>
-      <g fill="url(#tarama)"><circle cx="118" cy="66" r="20"/><circle cx="186" cy="58" r="22"/></g>
+      <path d="M146 252c4-38 4-74-4-110M158 252c-2-40 2-78 10-112" stroke-width="2.2"/>
+      <path d="M146 252c-12 3-26 4-38 2M160 252c12 2 28 3 42 0M150 236v14M154 230v18" />
+      <path d="M146 170c-22-10-44-14-70-8M146 150c-10-22-28-34-52-40M154 158c24-12 48-16 74-10M166 136c12-24 32-36 58-40M156 126c-2-26 2-46 10-64"/>
+      <g fill="url(#tarama)" stroke-width=".9"><circle cx="170" cy="41" r="17"/><circle cx="208" cy="47" r="15"/><circle cx="176" cy="48" r="13"/><circle cx="83" cy="49" r="18"/><circle cx="102" cy="51" r="16"/><circle cx="121" cy="57" r="16"/><circle cx="119" cy="61" r="14"/><circle cx="212" cy="64" r="12"/><circle cx="142" cy="65" r="19"/><circle cx="106" cy="69" r="15"/><circle cx="79" cy="72" r="15"/><circle cx="189" cy="73" r="14"/><circle cx="194" cy="74" r="17"/><circle cx="169" cy="74" r="16"/><circle cx="85" cy="77" r="13"/><circle cx="78" cy="78" r="18"/><circle cx="88" cy="80" r="19"/><circle cx="50" cy="80" r="18"/><circle cx="136" cy="85" r="17"/><circle cx="138" cy="85" r="18"/><circle cx="172" cy="85" r="15"/><circle cx="131" cy="86" r="12"/><circle cx="152" cy="98" r="12"/><circle cx="149" cy="102" r="14"/><circle cx="175" cy="104" r="13"/><circle cx="225" cy="104" r="12"/><circle cx="123" cy="105" r="12"/><circle cx="170" cy="108" r="17"/><circle cx="225" cy="114" r="11"/><circle cx="249" cy="115" r="13"/><circle cx="174" cy="115" r="13"/><circle cx="224" cy="118" r="14"/><circle cx="177" cy="119" r="13"/><circle cx="131" cy="120" r="16"/><circle cx="204" cy="120" r="11"/><circle cx="188" cy="120" r="14"/><circle cx="162" cy="122" r="14"/><circle cx="95" cy="123" r="12"/><circle cx="59" cy="124" r="12"/><circle cx="203" cy="125" r="17"/><circle cx="93" cy="132" r="19"/><circle cx="195" cy="133" r="11"/><circle cx="135" cy="136" r="16"/><circle cx="158" cy="141" r="16"/><circle cx="83" cy="143" r="19"/><circle cx="165" cy="146" r="19"/></g>
+      <g fill="#F5ECDD" stroke="none"><circle cx="167" cy="37" r="10"/><circle cx="80" cy="45" r="10"/><circle cx="116" cy="57" r="7"/><circle cx="103" cy="65" r="8"/><circle cx="191" cy="70" r="9"/><circle cx="75" cy="74" r="10"/><circle cx="133" cy="81" r="9"/><circle cx="128" cy="82" r="6"/><circle cx="172" cy="100" r="7"/><circle cx="167" cy="104" r="9"/><circle cx="171" cy="111" r="7"/><circle cx="128" cy="116" r="9"/><circle cx="159" cy="118" r="8"/><circle cx="200" cy="121" r="9"/><circle cx="132" cy="132" r="9"/><circle cx="162" cy="142" r="10"/></g>
      </g>
      <g stroke-width="1.2"><path d="M30 250l34-24 34 24z" fill="url(#tarama)"/><path d="M38 250v26h52v-26"/><path d="M58 276v-14h12v14M44 258h8v8h-8z"/></g>
      <path d="M6 276c40-6 90-8 140-6s100 6 148 2" stroke-width="1.4"/>
