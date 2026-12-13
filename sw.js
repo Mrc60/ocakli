@@ -1,6 +1,6 @@
 // Ocaklı: çevrim dışı çalışma. Site kabuğu önbellekte durur; köyde internet zayıfken de açılır.
 // Kişisel veri (Supabase istekleri) önbelleğe alınmaz.
-const SURUM = 'ocakli-v3';
+const SURUM = 'ocakli-v4';
 const KABUK = ['./', 'index.html', 'manifest.webmanifest', 'veri/ayar.js', 
   'simgeler/simge-192.png', 'simgeler/simge-512.png'];
 
