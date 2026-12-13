@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .yer b{display:block;font-weight:400;font-size:calc(var(--u)*17.5)}
 .yer i{display:block;font-size:calc(var(--u)*17);color:#1E1B1A;margin-top:calc(var(--u)*2)}
 .ikon{top:calc(var(--u)*25);height:calc(var(--u)*28);display:flex;align-items:center;gap:calc(var(--u)*9);color:#151413}
-.ikon svg{width:calc(var(--u)*26);height:calc(var(--u)*26)}
+.ikon svg{width:max(20px,calc(var(--u)*26));height:max(20px,calc(var(--u)*26))}
 .ikon.ara{left:calc(var(--u)*745)}
 .ikon.zil{left:calc(var(--u)*821)}
 .ikon.zil:after{content:"";position:absolute;left:calc(var(--u)*15);top:calc(var(--u)*1);width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%;background:#8E0E10}
@@ -106,9 +106,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sy-kart{left:calc(50% - var(--u)*310);top:calc(var(--u)*22);width:calc(var(--u)*620);height:calc(var(--u)*118);display:flex;align-items:center;background:linear-gradient(rgba(254,249,243,.82),rgba(251,240,230,.72));border:1px solid rgba(190,150,85,.5);border-radius:calc(var(--u)*12);box-shadow:0 calc(var(--u)*8) calc(var(--u)*22) rgba(90,40,20,.08),inset 0 0 0 calc(var(--u)*4) rgba(255,255,255,.35)}
 .sy{flex:1;text-align:center;padding:0 calc(var(--u)*6);position:relative}
 .sy+.sy:before{content:"";position:absolute;left:0;top:calc(var(--u)*6);bottom:calc(var(--u)*6);width:1px;background:linear-gradient(transparent,#C9A35A 25%,#C9A35A 75%,transparent)}
-.sy svg{width:calc(var(--u)*26);height:calc(var(--u)*26);color:#8A2A25;display:block;margin:0 auto calc(var(--u)*6)}
-.sy b{display:block;font:600 calc(var(--u)*10.8)/1.2 'Source Sans 3',sans-serif;letter-spacing:calc(var(--u)*2.2);text-transform:uppercase;color:#6B5249}
-.sy strong{display:block;margin-top:calc(var(--u)*4);font:400 calc(var(--u)*32)/1 'Playfair Display',Georgia,serif;color:#6E0B0C}
+.sy svg{width:max(20px,calc(var(--u)*26));height:max(20px,calc(var(--u)*26));color:#8A2A25;display:block;margin:0 auto calc(var(--u)*6)}
+.sy b{display:block;font:600 max(9.5px,calc(var(--u)*10.8))/1.25 'Source Sans 3',sans-serif;letter-spacing:max(1.2px,calc(var(--u)*2.2));text-transform:uppercase;color:#6B5249}
+.sy strong{display:block;margin-top:calc(var(--u)*4);font:400 max(22px,calc(var(--u)*32))/1 'Playfair Display',Georgia,serif;color:#6E0B0C}
 
 /* Hamburger çekmecesi */
 .cekmece{position:fixed;inset:0;z-index:50;display:none}
