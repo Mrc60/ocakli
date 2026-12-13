@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hk-dugme{left:calc(var(--u)*352);top:calc(var(--u)*265);width:calc(var(--u)*190);height:calc(var(--u)*37);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);border:calc(var(--u)*1.6) solid #6A1A1E;border-radius:calc(var(--u)*8);background:rgba(250,229,210,.6);font:400 calc(var(--u)*18) 'Libre Baskerville',Georgia,serif;color:#5D090E}
 .hk-dugme svg{width:calc(var(--u)*20);height:calc(var(--u)*14)}
 .hk-video{left:calc(var(--u)*908);top:0;z-index:1;width:calc(var(--u)*280);height:calc(var(--u)*379);margin:0;padding:0;background:none;border:0;box-shadow:none}
-.hk-video video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%;background:transparent;-webkit-mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(to bottom,#000,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(to bottom,#000,#000 88%,transparent);mask-composite:intersect}
+.hk-video video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%;background:transparent;filter:contrast(1.08) saturate(1.06) brightness(.98);-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,#000,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,#000,#000 93%,transparent);mask-composite:intersect}
 
 /* KARTLAR 936–1110 */
 .kartlar .kap{height:calc(var(--u)*174)}
@@ -111,6 +111,27 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sy svg{width:max(20px,calc(var(--u)*26));height:max(20px,calc(var(--u)*26));color:#8A2A25;display:block;margin:0 auto calc(var(--u)*6)}
 .sy b{display:block;font:600 max(9.5px,calc(var(--u)*10.8))/1.25 'Source Sans 3',sans-serif;letter-spacing:max(1.2px,calc(var(--u)*2.2));text-transform:uppercase;color:#6B5249}
 .sy strong{display:block;margin-top:calc(var(--u)*4);font:400 max(22px,calc(var(--u)*32))/1 'Playfair Display',Georgia,serif;color:#6E0B0C}
+
+/* KÖYÜMÜZDEN KARELER */
+.kareler{background:#FBEDE3}
+.kareler .kap{max-width:1199px;margin:0 auto;box-sizing:border-box;padding:calc(var(--u)*16) calc(var(--u)*40) calc(var(--u)*24)}
+.kr-ust{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*12);font:700 max(11px,calc(var(--u)*13.2)) 'Libre Baskerville',Georgia,serif;letter-spacing:max(2px,calc(var(--u)*3.4));color:#4A1A1C;white-space:nowrap;margin:0}
+.kr-ust:before,.kr-ust:after{content:"";width:calc(var(--u)*60);height:1px;background:#6B3A3A}
+.kr-not{margin:calc(var(--u)*5) 0 calc(var(--u)*14);text-align:center;font-size:max(13px,calc(var(--u)*14));color:#6B5249}
+.kr-gruplar{display:flex;gap:calc(var(--u)*22)}
+.kr-grup{flex:4;min-width:0}.kr-grup.tek{flex:1}
+.kr-ad{margin:0 0 calc(var(--u)*7);font:italic 700 max(15px,calc(var(--u)*18)) 'Playfair Display',Georgia,serif;color:#5D090E;text-align:center}
+.kr-izgara{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*8)}
+.kr-grup.tek .kr-izgara{grid-template-columns:1fr}
+.kr-foto{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:calc(var(--u)*7);overflow:hidden;box-shadow:0 calc(var(--u)*3) calc(var(--u)*9) rgba(70,35,15,.22);aspect-ratio:3/4}
+.kr-foto img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.kr-foto:hover img,.kr-foto:focus-visible img{transform:scale(1.05)}
+.isik{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(18,12,10,.9)}
+.isik.acik{display:flex}
+.isik img{max-width:92vw;max-height:84vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.isik p{position:absolute;left:0;right:0;bottom:14px;margin:0;text-align:center;color:#F3E6D8;font:italic 16px 'Playfair Display',Georgia,serif}
+.isik button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;font-size:30px;line-height:1;width:46px;height:46px;border-radius:50%;cursor:pointer}
+.isik .ik{top:14px;right:14px}.isik .io{left:12px;top:50%;margin-top:-23px}.isik .is{right:12px;top:50%;margin-top:-23px}
 
 /* Hamburger çekmecesi */
 .cekmece{position:fixed;inset:0;z-index:50;display:none}
@@ -145,7 +166,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .hk-kolaj{top:calc(var(--u)*118)}
  .hk-lavanta{top:calc(var(--u)*40)}
  .hk-pusula{top:calc(var(--u)*158)}
- .hk-video video{-webkit-mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);object-position:50% 45%}
+ .hk-video video{-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);object-position:50% 45%}
  .hk-agac{display:none}
  .hk-video{position:static;display:block;width:min(94vw,460px);height:auto;aspect-ratio:280/379;margin:10px auto 0}
  .hikaye .yazi-blok{position:static;padding:18px 18px 4px}
@@ -157,6 +178,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .hk-dugme svg{width:20px;height:14px}
  .kartlar .kap{height:auto;padding:14px 12px 18px;display:grid;gap:12px}
  .kart,.kart.k1,.kart.k2,.kart.k3{position:relative;left:auto;top:auto;width:100%}
+ .kareler .kap{padding:18px 12px 20px}
+ .kr-gruplar{flex-direction:column;gap:16px}
+ .kr-izgara{gap:7px}
+ .kr-grup.tek .kr-izgara{grid-template-columns:repeat(2,1fr)}
+ .kr-foto{border-radius:6px}
  .sayilar .kap{width:900px;margin-left:calc(50% - 450px)}
 }
 </style>
@@ -209,6 +235,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  <a class="kart k3" href="#"><img src="img/kart3.webp" alt="" width="854" height="344"><div class="yazi"><h3>Ninemizin<br>Yemekleri</h3><p>Köy mutfağımızın unutulmaz tatları.</p></div></a>
 </div></section>
 
+<section class="kareler" id="kareler" aria-label="Köyümüzden kareler"><div class="kap">
+ <h2 class="kr-ust">KÖYÜMÜZDEN KARELER</h2>
+ <p class="kr-not">Büyütmek için fotoğrafa dokunun.</p>
+ <div class="kr-gruplar">
+  <div class="kr-grup"><h3 class="kr-ad">Doğamız</h3><div class="kr-izgara"><button class="kr-foto" data-b="img/koy/vadi-1.webp" data-a="Vadi manzarası"><img src="img/koy/vadi-1-k.webp" alt="Vadi manzarası" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/vadi-2.webp" data-a="Vadi manzarası"><img src="img/koy/vadi-2-k.webp" alt="Vadi manzarası" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/gol-1.webp" data-a="Göl kıyısı"><img src="img/koy/gol-1-k.webp" alt="Göl kıyısı" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/gol-2.webp" data-a="Göl ve güneş"><img src="img/koy/gol-2-k.webp" alt="Göl ve güneş" loading="lazy" draggable="false"></button></div></div>
+  <div class="kr-grup tek"><h3 class="kr-ad">Yaylamız</h3><div class="kr-izgara"><button class="kr-foto" data-b="img/koy/yamac-inek.webp" data-a="Yamaçta otlayan inek"><img src="img/koy/yamac-inek-k.webp" alt="Yamaçta otlayan inek" loading="lazy" draggable="false"></button></div></div>
+  <div class="kr-grup"><h3 class="kr-ad">Bağımız bahçemiz</h3><div class="kr-izgara"><button class="kr-foto" data-b="img/koy/domates-kasa.webp" data-a="Kasada domatesler"><img src="img/koy/domates-kasa-k.webp" alt="Kasada domatesler" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/domates-dal.webp" data-a="Dalında domatesler"><img src="img/koy/domates-dal-k.webp" alt="Dalında domatesler" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/fasulye-1.webp" data-a="Dalında fasulyeler"><img src="img/koy/fasulye-1-k.webp" alt="Dalında fasulyeler" loading="lazy" draggable="false"></button><button class="kr-foto" data-b="img/koy/fasulye-2.webp" data-a="Dalında fasulyeler"><img src="img/koy/fasulye-2-k.webp" alt="Dalında fasulyeler" loading="lazy" draggable="false"></button></div></div>
+ </div>
+</div></section>
+
 <section class="sayilar" aria-label="Sayılarla köyümüz"><div class="kap">
  <img class="zemin" src="img/sayi.webp" alt="" width="2398" height="404">
  <div class="ab sy-kart">
@@ -221,6 +257,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 </div>
 
+<div class="isik" id="isik" role="dialog" aria-label="Fotoğraf"><button class="ik" aria-label="Kapat">×</button><button class="io" aria-label="Önceki">‹</button><img alt="" draggable="false"><button class="is" aria-label="Sonraki">›</button><p></p></div>
+
 <div class="cekmece" id="cekmece" aria-label="Menü">
  <div class="perde" data-kapat></div>
  <div class="ic"><button class="kapat" data-kapat aria-label="Kapat">×</button><div id="cekmeceIc"></div></div>
@@ -230,7 +268,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 (function(){
  // Rozetler: tasarımdaki 8 rozetin yeri (merkez x) ve yazısı
  var R=[['ev','Köyümüzün<br>Tarihi'],['agac','Soy<br>Ağacımız'],['foto','Fotoğraflarımız'],['video','Videolar'],['kitap','Anılarımız'],['kazan','Ninemizin<br>Yemekleri'],['el','El Ele<br>Yardımlaşma'],['megafon','Duyurular<br>ve İlanlar']];
- document.getElementById('bant').insertAdjacentHTML('beforeend',R.map(function(r,i){return '<a class="ab rz" href="#" style="left:calc(var(--u)*'+(142+i*131.43).toFixed(1)+')"><img src="img/ro-'+r[0]+'.webp" alt=""><span>'+r[1]+'</span></a>';}).join(''));
+ document.getElementById('bant').insertAdjacentHTML('beforeend',R.map(function(r,i){return '<a class="ab rz" href="'+(r[0]=='foto'?'#kareler':'#')+'" style="left:calc(var(--u)*'+(142+i*131.43).toFixed(1)+')"><img src="img/ro-'+r[0]+'.webp" alt=""><span>'+r[1]+'</span></a>';}).join(''));
 
  // Menü: 6 başlık; eski "Meydan" bölümleri Köyümüz ve Kültür altına dağıtıldı (hiçbiri silinmedi)
  var M=[
@@ -258,7 +296,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 })();
 (function(){var v=document.getElementById('hkVideo');if(!v)return;
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();return;}
- var p=v.play();if(p&&p.catch)p.catch(function(){});})();
+ var p=v.play();if(p&&p.catch)p.catch(function(){});
+ // Köyümüzden kareler: büyük görünüm
+ (function(){
+  var t=[].slice.call(document.querySelectorAll('.kr-foto')),L=document.getElementById('isik'),I=L.querySelector('img'),P=L.querySelector('p'),n=0;
+  function ac(i){n=(i+t.length)%t.length;I.src=t[n].dataset.b;I.alt=t[n].dataset.a;P.textContent=t[n].dataset.a;L.classList.add('acik');}
+  function kapa(){L.classList.remove('acik');I.removeAttribute('src');}
+  t.forEach(function(b,i){b.addEventListener('click',function(){ac(i);});});
+  L.querySelector('.ik').onclick=kapa;L.querySelector('.io').onclick=function(){ac(n-1);};L.querySelector('.is').onclick=function(){ac(n+1);};
+  L.addEventListener('click',function(e){if(e.target===L)kapa();});
+  document.addEventListener('keydown',function(e){if(!L.classList.contains('acik'))return;if(e.key=='Escape')kapa();if(e.key=='ArrowLeft')ac(n-1);if(e.key=='ArrowRight')ac(n+1);});
+  document.querySelectorAll('.kareler img,.isik img').forEach(function(m){m.addEventListener('contextmenu',function(e){e.preventDefault();});});
+ })();
+})();
 </script>
 </body>
 </html>
