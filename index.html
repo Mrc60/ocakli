@@ -249,7 +249,7 @@ html.girissiz [data-like],html.girissiz #cmf,html.girissiz [data-vote],html.giri
 <body>
 <header>
 <div class="top">
-<div class="brand"><div class="logo" title="Logo yeri">Logo<br>yeri</div><div><h1 id="vname">Ocaklı</h1><p class="hi" id="hi">Hoş geldin hemşerim</p><p id="vsub">Tokat, Pazar · eski adı Munamak (doğrulanacak)</p></div></div>
+<div class="brand"><div class="logo" title="Logo yeri">Logo<br>yeri</div><div><h1 id="vname">Ocaklı</h1><p class="hi" id="hi">Hoş geldin hemşerim</p><p id="vsub">Tokat, Pazar</p></div></div>
 <div class="hb"><button class="btn sm ghost" id="yazi">Yazıyı büyüt</button><button class="btn sm ghost" id="tema">Gece görünümü</button><button class="btn sm ghost" data-tab="bildirim" id="bell">Bildirimler</button><button class="btn sm ghost" data-tab="profil" id="me">Üyeliğim</button></div>
 <label class="rolebox">Kim olarak bakıyorsun (demo)
 <select id="role"><option value="admin">TEK1 (Yönetici)</option><option value="editor">Muhtar (Editör)</option><option value="uploader">Köydeki arkadaş (Yükleyici)</option><option value="reader">Ziyaretçi (Okuyucu)</option></select></label>
@@ -343,7 +343,7 @@ const YMAX=new Date().getFullYear();
 const yearOpts=()=>'<option value="">Yıl seç (bilmiyorsan boş bırak)</option>'+Array.from({length:YMAX-1700+1},(_,k)=>`<option>${YMAX-k}</option>`).join('');
 const PK={alim:'Alım',satim:'Satım',yukleme:'Yükleme',yol:'Araç / yol',kayip:'Kayıp-bulunan',diger:'Diğer'};
 const gun=d=>d===0?'Bugün':d===1?'Yarın':d+' gün sonra';
-function seed(){return{name:'Ocaklı',sub:'Tokat, Pazar',old:'Munamak',v7:1,prof:{admin:{n:'TEK1 (örnek)',tel:'05000000002',pub:true,yasam:'koy'},editor:{n:'Muhtar (örnek)',tel:'05000000003',pub:true,yasam:'koy'},uploader:{n:'Köydeki arkadaş (örnek)',tel:'05000000004',pub:true,yasam:'gurbet',sehir:'İstanbul'}},
+function seed(){return{name:'Ocaklı',sub:'Tokat, Pazar',old:'',v7:1,prof:{admin:{n:'TEK1 (örnek)',tel:'05000000002',pub:true,yasam:'koy'},editor:{n:'Muhtar (örnek)',tel:'05000000003',pub:true,yasam:'koy'},uploader:{n:'Köydeki arkadaş (örnek)',tel:'05000000004',pub:true,yasam:'gurbet',sehir:'İstanbul'}},
 trash:[],delreq:[],needs:[{id:1,tur:'yakacak',acil:'acil',txt:'Yalnız yaşayan bir büyüğümüzün kışlık odunu bitmek üzere. Birkaç çuval odun ya da kömür yeter. (örnek)',kim:'Örnek kişi',goster:false,st:'acik',of:[{id:11,role:'uploader',n:'Köydeki arkadaş (örnek)',tel:'05000000004',nt:'Cumartesi traktörle iki çuval getirebilirim. (örnek)',at:Date.now()-2e6}],at:Date.now()-5e6,by:'editor'},{id:2,tur:'ulasim',acil:'hafta',txt:'Perşembe günü ilçedeki hastaneye gidecek bir büyüğümüzü götürecek araç lazım. (örnek)',kim:'Örnek kişi 2',goster:false,st:'karsilandi',es:21,of:[{id:21,role:'admin',n:'TEK1 (örnek)',tel:'05000000002',nt:'Ben götürürüm. (örnek)',at:Date.now()-8e6}],at:Date.now()-9e6,by:'editor'}],fams:[{id:1,ad:'Yılmazgiller (örnek)',kur:'uploader',uy:{uploader:'ok',editor:'ok'}}],bugs:[{id:1,tur:'hata',bol:'Harita',txt:'Haritada çeşmenin yeri biraz kaymış görünüyor. (örnek)',n:'',ilet:'',at:Date.now()-9e6,st:'yeni',role:'reader'}],nseen:{},log:[{at:Date.now()-72e5,role:'admin',txt:'Demo kuruldu'}],
 reports:[{id:1,kind:'item',ref:7,role:'reader',why:'Yanlış bilgi',nt:'Tarih yanlış olabilir (örnek şikâyet)',at:Date.now()-36e5,st:'acik'}],
 dm:[{id:1,from:'editor',to:'admin',txt:'Cuma toplantısını duyuruya ekledim, bakar mısın? (örnek)',at:Date.now()-5e6}],
