@@ -208,7 +208,7 @@ html{overflow-x:hidden}
 
 <header class="ust"><div class="kap">
  <img class="ab logo" src="img/logo.webp" alt="" width="150" height="69">
- <a class="ab marka" href="./" aria-label="Ocaklı Köyü ana sayfa"><b>OCAKLI</b><span>KÖYÜ</span></a>
+ <a class="ab marka" href="index.html" aria-label="Ocaklı Köyü ana sayfa"><b>OCAKLI</b><span>KÖYÜ</span></a>
  <i class="ab cizgi"></i>
  <div class="ab yer"><b>Tokat <span aria-hidden="true">&nbsp;•&nbsp;</span> Pazar</b><i>Köyümüzün hafızası</i></div>
  <a class="ab ikon ara" href="koy.html#ara" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg></a>
@@ -305,7 +305,7 @@ html{overflow-x:hidden}
  ];
  var ok='<svg class="ok" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m2 4 4 4 4-4"/></svg>';
  var ev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 3l9 8M6 9v12h12V9M10 21v-6h4v6"/></svg>';
- var h='<li><a class="sekme aktif" href="./" aria-current="page">'+ev+'Ana Sayfa</a></li>';
+ var h='<li><a class="sekme aktif" href="index.html" aria-current="page">'+ev+'Ana Sayfa</a></li>';
  [280,455,620,748,889].forEach(function(x){h+='<li class="ayrac" aria-hidden="true" style="left:calc(var(--u)*'+x+')"></li>';});
  M.forEach(function(m,i){h+='<li><button class="sekme" style="left:calc(var(--u)*'+m[1]+')" aria-expanded="false" aria-controls="alt'+i+'">'+m[0]+ok+'</button><ul class="alt" id="alt'+i+'" style="left:calc(var(--u)*'+m[1]+')">'+m[2].map(function(s){return '<li><a href="'+B[s]+'">'+s+'</a></li>';}).join('')+'</ul></li>';});
  h+='<li><a class="sekme" href="'+K+'destek" style="left:calc(var(--u)*956)">İletişim</a></li>';
@@ -314,7 +314,7 @@ html{overflow-x:hidden}
  am.querySelectorAll('button.sekme').forEach(function(b){b.onclick=function(e){e.stopPropagation();var a=b.nextElementSibling,acik=a.classList.contains('acik');hepsi();if(!acik){a.classList.add('acik');b.setAttribute('aria-expanded','true');if(innerWidth<=760){a.style.top=(b.getBoundingClientRect().bottom)+'px';}}};});
  document.addEventListener('click',hepsi);
 
- var c='<h5><a href="./" style="color:inherit;text-decoration:none">Ana Sayfa</a></h5>';M.forEach(function(m){c+='<h5>'+m[0]+'</h5>'+m[2].map(function(s){return '<a href="'+B[s]+'">'+s+'</a>';}).join('');});c+='<h5>İletişim</h5><a href="'+K+'destek">Site hatası / istek bildir</a><a href="'+K+'gizlilik">Gizlilik ve KVKK</a>';
+ var c='<h5><a href="index.html" style="color:inherit;text-decoration:none">Ana Sayfa</a></h5>';M.forEach(function(m){c+='<h5>'+m[0]+'</h5>'+m[2].map(function(s){return '<a href="'+B[s]+'">'+s+'</a>';}).join('');});c+='<h5>İletişim</h5><a href="'+K+'destek">Site hatası / istek bildir</a><a href="'+K+'gizlilik">Gizlilik ve KVKK</a>';
  document.getElementById('cekmeceIc').innerHTML=c;
  var ck=document.getElementById('cekmece'),ma=document.getElementById('menuAc');
  ma.onclick=function(){ck.classList.add('acik');ma.setAttribute('aria-expanded','true');};
@@ -322,7 +322,6 @@ html{overflow-x:hidden}
  ck.querySelectorAll('[data-kapat]').forEach(function(x){x.onclick=function(){ck.classList.remove('acik');ma.setAttribute('aria-expanded','false');};});
 })();
 (function(){var v=document.getElementById('hkVideo');if(!v)return;
- if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();return;}
  v.muted=true;v.defaultMuted=true;
  function oynat(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
  function resme(){if(!v.parentNode)return;var r=new Image();r.src='img/sela-dik.webp';r.alt='Ocaklı Çağlayanı akarken';r.style.background='url(img/sela-dik.jpg) center/cover';v.parentNode.replaceChild(r,v);}
@@ -331,7 +330,7 @@ html{overflow-x:hidden}
  document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.paused)oynat();});
  oynat();
  var ok=false;v.addEventListener('timeupdate',function(){if(v.currentTime>0)ok=true;});
- setTimeout(function(){if(!ok)resme();},6000);
+ setTimeout(function(){if(!ok)resme();},4000);
 })();
 // Köyümüzden kareler: büyük görünüm
 (function(){
