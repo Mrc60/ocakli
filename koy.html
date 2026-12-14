@@ -249,6 +249,15 @@ html.girissiz [data-like],html.girissiz #cmf,html.girissiz [data-vote],html.giri
 @media(max-width:760px){.kapakb img{aspect-ratio:2172/724}}
 .vit{display:none}
 a#vname{color:inherit;text-decoration:none}
+.kbil{margin:14px 0}
+.kbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.kbk{background:#fff;border:1px solid #e3dccd;border-radius:12px;padding:10px 12px}
+.kbk h3{margin:0 0 6px;font-size:1.02rem}
+.kbk p{margin:4px 0}
+.kbk .btn{margin:2px 0 6px}
+.kbn{font-size:.85rem;margin-top:6px}
+.ksifre{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.ksifre form{max-width:420px;width:100%}
 </style>
 </head>
 <body>
@@ -413,6 +422,8 @@ const COMMONS='https://upload.wikimedia.org/wikipedia/commons/';
 const depoUrl=x=>!!DEPO&&typeof x==='string'&&(x.startsWith(DEPO)||x.startsWith(COMMONS)||/^img\/[a-z0-9-]+\.(webp|jpg)$/.test(x));
 const ROLDB={admin:'admin',editor:'editor',uploader:'yukleyici',reader:'uye'},ROLEK={admin:'admin',editor:'editor',yukleyici:'uploader',uye:'reader'};
 const GIRISSIZ=GERCEK&&AYAR.giris==='yok';
+// Davet ya da şifre yenileme bağlantısıyla gelindiyse giriş sonrası "Şifreni belirle" penceresi açılır
+KOPRU.sifreGerek=/type=(invite|recovery)/.test(location.hash);
 if(GERCEK){document.documentElement.classList.add('gercek');if(GIRISSIZ)document.documentElement.classList.add('girissiz');if(!AYAR.whatsappKanal)document.documentElement.classList.add('wa-yok');role='misafir';
  KOPRU.ornek=JSON.parse(JSON.stringify({items:S.items,people:S.people,polls:S.polls,needs:S.needs,nufus:S.nufus,fams:S.fams}));
  Object.assign(S,{items:[],people:[],polls:[],trash:[],needs:[],dm:[],notifs:[],reports:[],bugs:[],fams:[],delreq:[],nufus:[],log:[],users:[],prof:{},rgiz:[]})}
@@ -421,7 +432,7 @@ async function kBaglan(){
  if(KOPRU.db)return KOPRU.db;
  const {createClient}=(window.supabase&&window.supabase.createClient)?window.supabase:await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
  KOPRU.db=createClient(AYAR.supabaseAdres,AYAR.supabaseAnahtar,{auth:{persistSession:true,detectSessionInUrl:true}});
- KOPRU.db.auth.onAuthStateChange(ev=>{if((ev==='SIGNED_IN'&&!KOPRU.uid)||ev==='SIGNED_OUT')setTimeout(kYukle,0)});
+ KOPRU.db.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')KOPRU.sifreGerek=true;if((ev==='SIGNED_IN'&&!KOPRU.uid)||ev==='SIGNED_OUT')setTimeout(kYukle,0)});
  return KOPRU.db}
 const kHata=r=>{if(r&&r.error)throw new Error(r.error.message);return r?r.data:null};
 const kZaman=t=>t?Date.parse(t):Date.now();
@@ -485,7 +496,7 @@ async function kYukle(){
   S.users=KOPRU.perm==='admin'?Object.values(ad).map(a=>({uid:a.id,n:a.ad||'İsim gizli',r:ROLEK[a.rol]||'reader'})):[];
   KOPRU.ornekMod=GIRISSIZ&&!S.items.length&&!S.people.length;
   if(KOPRU.ornekMod)kOnizleme('Önizleme: buradaki içerikler örnektir. Gerçek içerikler yönetim girişi açılınca eklenecek.');
-  KOPRU.son=kAnlik();KOPRU.yuklendi=true;
+  KOPRU.son=kAnlik();KOPRU.yuklendi=true;setTimeout(kSifrePencere,0);
   if(tab==='yonetim'&&!can('approve'))tab='duyuru';render();
  }catch(e){if(GIRISSIZ&&!KOPRU.yuklendi){KOPRU.ornekMod=true;kOnizleme('Önizleme: köyün kayıtlarına şu an ulaşılamadı, buradaki içerikler örnektir. Sayfayı biraz sonra yenile.');render()}else toast('Bağlantı kurulamadı: '+e.message+'. İnternetini kontrol edip sayfayı yenile.')}finally{KOPRU.yukleniyor=null}})();
  return KOPRU.yukleniyor}
@@ -559,7 +570,10 @@ async function kYaz(){
  if(N.ayar!==E.ayar&&KOPRU.perm==='admin'){const a=JSON.parse(N.ayar),b=JSON.parse(E.ayar);for(const k in a)if(JSON.stringify(a[k])!==JSON.stringify(b[k]))kHata(await c.from('ayarlar').upsert({anahtar:k,deger:a[k]}))}
  KOPRU.son=kAnlik();if(yenile)render()}
 
-function kGirisHTML(){if(GIRISSIZ)return `<section class="card"><h2>Üyelik</h2><p class="mut">Üyelik ve giriş yakında açılacak. Şimdilik siteyi herkes girişsiz okuyabilir.</p></section>`;return `<section class="card"><h2>Üye girişi</h2><p class="mut">E-posta adresini yaz. Adresine bir giriş bağlantısı gelir, ona dokununca giriş yaparsın. Şifre yok, ücret yok.</p>
+function kGirisHTML(){if(GIRISSIZ)return `<section class="card"><h2>Üyelik</h2><p class="mut">Üyelik yakında açılacak. Şimdilik siteyi herkes girişsiz okuyabilir.</p></section>
+<section class="card"><h2>Yönetim ekibi girişi</h2><p class="mut">Bu giriş sadece muhtar ve iki editör içindir. Hesaplar yönetici tarafından davetle açılır, buradan yeni hesap açılmaz.</p>
+<form id="kegiris" class="kgiris"><label>E-posta adresin<input name="kep" type="email" autocomplete="username" required placeholder="ornek@gmail.com"></label><label>Şifren<input name="ksf" type="password" autocomplete="current-password" required minlength="8"></label>
+<button class="btn">Giriş yap</button> <button type="button" class="btn sm ghost" id="kunut">Şifremi unuttum</button></form><p class="mut">Şifreni kimseyle paylaşma. Yönetici de şifreni bilmez, sormaz.</p></section>`;return `<section class="card"><h2>Üye girişi</h2><p class="mut">E-posta adresini yaz. Adresine bir giriş bağlantısı gelir, ona dokununca giriş yaparsın. Şifre yok, ücret yok.</p>
 <form id="kgiris" class="kgiris"><label>Adın ve soyadın<input name="kad" autocomplete="name" placeholder="Örnek: Ali Yılmaz"></label><label>E-posta adresin<input name="kep" type="email" autocomplete="email" required placeholder="ornek@gmail.com"></label>
 <button class="btn">Giriş bağlantısı gönder</button></form><p class="mut">İlk girişte adın ve soyadın istenir. Telefon numaran sadece sende ve yöneticide görünür.</p></section>`}
 function kCikisHTML(){return KOPRU.uid?`<p><button class="btn sm ghost" id="kcikis">Çıkış yap</button></p>`:''}
@@ -569,8 +583,21 @@ document.addEventListener('submit',async e=>{if(!e.target||e.target.id!=='kgiris
  try{const c=await kBaglan();kHata(await c.auth.signInWithOtp({email:ep,options:{emailRedirectTo:location.origin+location.pathname,data:ad?{ad_soyad:ad}:{}}}));toast('Giriş bağlantısı '+ep+' adresine gönderildi. E-postana bak.')}catch(x){toast('Gönderilemedi: '+x.message)}},true);
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#kcikis');if(!b)return;e.stopImmediatePropagation();const c=await kBaglan();await c.auth.signOut();toast('Çıkış yaptın.')},true);
 
+// Yönetim ekibi girişi: e-posta + şifre (hesaplar Supabase panelinden davetle açılır, açık kayıt kapalı)
+document.addEventListener('submit',async e=>{if(!e.target||e.target.id!=='kegiris')return;e.preventDefault();e.stopImmediatePropagation();
+ const f=e.target,ep=f.elements.namedItem('kep').value.trim(),sf=f.elements.namedItem('ksf');
+ try{const c=await kBaglan(),r=await c.auth.signInWithPassword({email:ep,password:sf.value});sf.value='';if(r.error){toast('Giriş olmadı: e-posta ya da şifre yanlış.');return}toast('Giriş yaptın.')}catch(x){sf.value='';toast('Giriş olmadı: '+x.message)}},true);
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#kunut');if(!b)return;e.stopImmediatePropagation();
+ const f=$('#kegiris'),ep=f?f.elements.namedItem('kep').value.trim():'';if(!/^\S+@\S+\.\S+$/.test(ep)){toast('Önce e-posta adresini yaz.');return}
+ try{const c=await kBaglan();kHata(await c.auth.resetPasswordForEmail(ep,{redirectTo:location.origin+location.pathname}));toast('Hesabın varsa '+ep+' adresine şifre yenileme bağlantısı gönderildi.')}catch(x){toast('Gönderilemedi: '+x.message)}},true);
+function kSifrePencere(){if(!KOPRU.sifreGerek||!KOPRU.uid||$('#ksifre'))return;const d=document.createElement('div');d.id='ksifre';d.className='ksifre';
+ d.innerHTML=`<form class="card kgiris" id="ksifref"><h2>Şifreni belirle</h2><p class="mut">Yönetim ekibi girişinde kullanacağın şifreyi yaz. En az 8 karakter olsun.</p><label>Yeni şifre<input name="ys1" type="password" autocomplete="new-password" required minlength="8"></label><label>Yeni şifre (tekrar)<input name="ys2" type="password" autocomplete="new-password" required minlength="8"></label><button class="btn">Şifreyi kaydet</button></form>`;document.body.appendChild(d)}
+document.addEventListener('submit',async e=>{if(!e.target||e.target.id!=='ksifref')return;e.preventDefault();e.stopImmediatePropagation();
+ const f=e.target,a=f.elements.namedItem('ys1'),b=f.elements.namedItem('ys2');if(a.value!==b.value){toast('İki şifre aynı değil.');return}
+ try{const c=await kBaglan();kHata(await c.auth.updateUser({password:a.value}));a.value=b.value='';KOPRU.sifreGerek=false;$('#ksifre').remove();history.replaceState(null,'',location.pathname+'#profil');toast('Şifren kaydedildi.')}catch(x){toast('Kaydedilemedi: '+x.message)}},true);
+
 const save=()=>{if(GERCEK){kEsitle();return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Bu cihazda kaydedilemedi, fotoğraf çok büyük olabilir.')}};
-const can=a=>a==='add'?!(GERCEK&&GIRISSIZ):a==='approve'?(PR()==='admin'||PR()==='editor'):PR()==='admin';
+const can=a=>a==='add'?!(GERCEK&&GIRISSIZ&&!KOPRU.uid):a==='approve'?(PR()==='admin'||PR()==='editor'):PR()==='admin';
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4200)}
 const nid=()=>GERCEK?-(Date.now()%1e9+Math.floor(Math.random()*1e3)):Math.max(0,...S.items.map(i=>i.id),...S.people.map(p=>p.id))+1;
 const owner=i=>i.ow?i.ow.role:i.or;
@@ -623,13 +650,22 @@ function extra(i){const g=i.dg;let h='';
  if(i.not)h+=`<p class="src">${esc(i.not)}</p>`;
  if(i.t==='is'){const u=i.uct==='konusulur'?'konuşulur':i.uct==='tl'?(i.ucret+' TL günlük'):i.ucret;const x=[i.yer&&'Yer: '+i.yer,i.kac&&'Kişi: '+(i.kac==='20+'?'20 kişiden fazla':i.kac),u&&'Ücret: '+u].filter(Boolean);if(x.length)h+=`<p class="src">${esc(x.join(' · '))}</p>`}
  if(i.ilt)h+=`<p><a class="btn sm ghost" href="tel:${esc(i.ilt)}">Ara: ${esc(i.ilt)}</a></p>`;return h}
-const KOORD=(window.AYAR&&AYAR.konum&&AYAR.konum.enlem)?{lat:AYAR.konum.enlem,lon:AYAR.konum.boylam}:{lat:40.2624,lon:36.3127};let FLIP=false,HEAD=null,WX=null,WXlive=false,CMP=false;
+const KOORD=(window.AYAR&&AYAR.konum&&AYAR.konum.enlem)?{lat:AYAR.konum.enlem,lon:AYAR.konum.boylam}:{lat:40.2624,lon:36.3127};let FLIP=false,HEAD=null,WX=null,WXlive=false,WXat=0,CMP=false;
 const WXS={src:'örnek',cur:{t:5,c:2,w:9},days:[{c:2,mx:7,mn:-1,p:10},{c:61,mx:6,mn:1,p:70},{c:71,mx:2,mn:-3,p:60},{c:3,mx:4,mn:-2,p:20},{c:0,mx:6,mn:-3,p:5}]};
 const wxT=c=>c===0?'Açık, güneşli':c<=2?'Parçalı bulutlu':c===3?'Kapalı':c<=48?'Sisli':c<=57?'Çiseleme':c<=67?'Yağmurlu':c<=77?'Karlı':c<=82?'Sağanak yağmur':c<=86?'Kar sağanağı':'Gök gürültülü';
 const wxI=c=>c===0?'sun':c<=2?'psun':c===3?'cloud':c<=48?'fog':c<=67?'rain':c<=77?'snow':c<=82?'rain':c<=86?'snow':'storm';
-async function loadWx(){try{const ct=new AbortController();setTimeout(()=>ct.abort(),5000);const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${KOORD.lat}&longitude=${KOORD.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FIstanbul&forecast_days=5`,{signal:ct.signal});if(!r.ok)throw 0;const j=await r.json();WX={cur:{t:Math.round(j.current.temperature_2m),c:j.current.weather_code,w:Math.round(j.current.wind_speed_10m)},days:j.daily.time.map((d,k)=>({d,c:j.daily.weather_code[k],mx:Math.round(j.daily.temperature_2m_max[k]),mn:Math.round(j.daily.temperature_2m_min[k]),p:j.daily.precipitation_probability_max[k]}))};WXlive=true}catch(x){WX=null;WXlive=false}const b=$('#wx');if(b)b.outerHTML=wxHTML()}
+async function loadWx(){let K=null;try{K=JSON.parse(localStorage.getItem('ocWx')||'null')}catch(e){}const bg=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});const kul=()=>{if(!K||!K.D||!K.D.days||Date.now()-K.at>12*36e5)return false;const D=JSON.parse(JSON.stringify(K.D));D.days=D.days.filter(x=>x.d>=bg);if(D.days.length<2)return false;WX=D;WXat=K.at;return true};if(K&&Date.now()-K.at<60*6e4&&kul()){WXlive=true;const b0=$('#wx');if(b0)b0.outerHTML=wxHTML();return}try{const ct=new AbortController();setTimeout(()=>ct.abort(),5000);const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${KOORD.lat}&longitude=${KOORD.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FIstanbul&forecast_days=5`,{signal:ct.signal});if(!r.ok)throw 0;const j=await r.json();WX={cur:{t:Math.round(j.current.temperature_2m),c:j.current.weather_code,w:Math.round(j.current.wind_speed_10m)},days:j.daily.time.map((d,k)=>({d,c:j.daily.weather_code[k],mx:Math.round(j.daily.temperature_2m_max[k]),mn:Math.round(j.daily.temperature_2m_min[k]),p:j.daily.precipitation_probability_max[k]}))};WXlive=true;WXat=Date.now();try{localStorage.setItem('ocWx',JSON.stringify({at:WXat,D:WX}))}catch(e){}}catch(x){WX=null;WXlive=false;if(kul())WXlive='eski'}const b=$('#wx');if(b)b.outerHTML=wxHTML()}
+function koyBilgi(){const L=(u,t)=>`<a class="btn sm ghost" href="${u}" target="_blank" rel="noopener">${t}</a>`,T=(n,t)=>`<a class="btn sm ghost" href="tel:${n.replace(/\s/g,'')}">${t}</a>`;
+ const K=[['Namaz vakitleri','<p>Pazar (Tokat) için bugünün vakitleri Diyanet’in resmî sayfasında.</p>'+L('https://namazvakitleri.diyanet.gov.tr/tr-TR/9884/pazar-t-icin-namaz-vakti','Diyanet’te aç')],
+ ['Önemli telefonlar','<p><b>112</b> Acil çağrı: polis, jandarma, itfaiye ve ambulans için tek numara.</p>'+T('112','Ara: 112')+'<p><b>Pazar Kaymakamlığı</b>: 0356 261 20 01</p>'+T('+903562612001','Ara')+'<p><b>Pazar İlçe Tarım ve Orman Müdürlüğü</b>: 0356 261 21 68</p>'+T('+903562612168','Ara')],
+ ['Ulaşım','<p class="mut">Köye dolmuş saatleri ve yol tarifi muhtardan gelince eklenecek.</p>'],
+ ['Yol durumu','<p>Karayolları’nın trafiğe kapalı yollar listesi e-Devlet’te. Köy yolu için muhtara sorun.</p>'+L('https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama','e-Devlet’te bak')],
+ ['Elektrik kesintisi','<p>Tokat’ta elektrik dağıtımını ÇEDAŞ yapıyor.</p><p class="mut">Kesinti sayfası ve arıza numarası doğrulanınca eklenecek.</p>'],
+ ['Tarım takvimi','<p>Ekim, ilaçlama ve gübre zamanı için Pazar İlçe Tarım ve Orman Müdürlüğü’ne sorun.</p>'+T('+903562612168','Ara: 0356 261 21 68')+'<p class="mut">Köyün kendi tarım takvimi hazırlanınca eklenecek.</p>'],
+ ['Nöbetçi eczane','<p>Sağlık Bakanlığı’nın sorgusu e-Devlet’te, giriş gerekmez. İl: Tokat, ilçe: Pazar seçin.</p>'+L('https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama','Nöbetçi eczaneyi bul')]];
+ return `<section class="kbil" id="kbil"><h2>Köy için gerekli bilgiler</h2><div class="kbg">${K.map(k=>`<div class="kbk"><h3>${k[0]}</h3>${k[1]}</div>`).join('')}</div><p class="mut kbn">Bilgiler resmî sayfalardan alındı, 14 Aralık 2026’da kontrol edildi.</p></section>`}
 function wxHTML(){const D=WX||WXS,c=D.cur,gn=k=>{const d=new Date(today);d.setDate(d.getDate()+k);return k===0?'Bugün':k===1?'Yarın':d.toLocaleDateString('tr-TR',{weekday:'short'})};
- return `<section class="wx" id="wx"><h2>${ic('cloud')} Ocaklı'da hava</h2><div class="wxn">${ic(wxI(c.c))}<div><b>${c.t}°</b><br><span>${esc(wxT(c.c))}</span><br><small>Rüzgâr ${c.w} km/s · Bugün en yüksek ${D.days[0].mx}°, en düşük ${D.days[0].mn}°</small></div></div><div class="wxd">${D.days.slice(1,5).map((d,k)=>`<div><small>${gn(k+1)}</small><br>${ic(wxI(d.c))}<br><b>${d.mx}°</b> <small>${d.mn}°</small>${d.p>=40?`<br><small>%${d.p} yağış</small>`:''}</div>`).join('')}</div><p class="wxo">${WXlive?'Canlı veri: Open-Meteo, Ocaklı köyü konumu.':'Hava bilgisi şu an alınamadı, bu sayılar örnektir. Biraz sonra kendiliğinden yeniden denenir.'}</p></section>`}
+ return `<section class="wx" id="wx"><h2>${ic('cloud')} Ocaklı'da hava</h2><div class="wxn">${ic(wxI(c.c))}<div><b>${c.t}°</b><br><span>${esc(wxT(c.c))}</span><br><small>Rüzgâr ${c.w} km/s · Bugün en yüksek ${D.days[0].mx}°, en düşük ${D.days[0].mn}°</small></div></div><div class="wxd">${D.days.slice(1,5).map((d,k)=>`<div><small>${gn(k+1)}</small><br>${ic(wxI(d.c))}<br><b>${d.mx}°</b> <small>${d.mn}°</small>${d.p>=40?`<br><small>%${d.p} yağış</small>`:''}</div>`).join('')}</div><p class="wxo">${WXlive===true?'Canlı veri: Open-Meteo, Ocaklı köyü konumu. Son güncelleme '+new Date(WXat).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'.':WXlive==='eski'?'Yeni hava bilgisi şu an alınamadı. Gösterilen, saat '+new Date(WXat).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+' sularında alınan son veri. Biraz sonra kendiliğinden yeniden denenir.':'Hava bilgisi şu an alınamadı, bu sayılar örnektir. Biraz sonra kendiliğinden yeniden denenir.'}</p></section>`}
 function watchSVG(){const P=(r,a)=>[(100+r*Math.sin(a*Math.PI/180)).toFixed(2),(132-r*Math.cos(a*Math.PI/180)).toFixed(2)];let t='';for(let k=0;k<60;k++){const [x1,y1]=P(k%5?70.5:68,k*6),[x2,y2]=P(73.5,k*6);t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#161210" stroke-width="${k%5?.6:1.6}"/>`}
  t+='<circle cx="100" cy="132" r="73.5" fill="none" stroke="#161210" stroke-width=".7"/><circle cx="100" cy="132" r="70.5" fill="none" stroke="#161210" stroke-width=".45"/>';
  const R=['12','1','2','3','4','5','6','7','8','9','10','11'].map((n,k)=>{const [x,y]=P(57,k*30);return `<text x="${x}" y="${(+y+6.5).toFixed(2)}" text-anchor="middle" font-family="'Times New Roman',Times,'Liberation Serif','Noto Serif',Georgia,serif" font-weight="700" font-size="${n.length>1?16:18}" fill="#161210">${n}</text>`}).join('');
@@ -662,45 +698,43 @@ function bugunBox(){const L=[],ok=i=>i.st==='ok'&&!i.closed;
 const SOZ=[
 ['a','Komşu komşunun külüne muhtaçtır.'],
 ['a','Bir elin nesi var, iki elin sesi var.'],
-['h','Ameller niyetlere göredir.','Buhârî, Müslim'],
+['h','Muhakkak ki ameller niyetlere göredir ve muhakkak herkesin niyeti ne ise eline o geçer.','Buhârî'],
 ['a','Damlaya damlaya göl olur.'],
 ['a','Ev alma, komşu al.'],
 ['a','Tatlı dil yılanı deliğinden çıkarır.'],
-['h','Allah’a ve ahiret gününe iman eden ya hayır söylesin ya da sussun.','Buhârî, Müslim'],
+['h','Allah’a ve âhiret gününe iman eden ya hayır söylesin ya da sussun!','Buhârî, Rikâk, 23'],
 ['a','Birlikten kuvvet doğar.'],
 ['a','Ağaç yaşken eğilir.'],
 ['a','Sabreden derviş muradına ermiş.'],
 ['a','Dost kara günde belli olur.'],
-['h','Kolaylaştırınız, zorlaştırmayınız. Müjdeleyiniz, ürkütmeyiniz.','Buhârî, Müslim'],
-['a','Bir kahvenin kırk yıl hatırı vardır.'],
+['h','Kolaylaştırın, güçleştirmeyin; müjdeleyin, nefret ettirmeyin.','Buhârî'],
+['a','Bir fincan kahvenin kırk yıl hatırı vardır.'],
 ['a','Emek olmadan yemek olmaz.'],
 ['a','İşleyen demir ışıldar.'],
-['a','Bugünün işini yarına bırakma.'],
-['h','Sizden biriniz kendisi için istediğini din kardeşi için de istemedikçe (gerçek anlamda) iman etmiş olmaz.','Buhârî, Müslim'],
+['h','Kendiniz için sevdiğinizi başkaları için de sevmedikçe iman etmiş olmazsınız.','Buhârî, Müslim'],
 ['a','Sakla samanı, gelir zamanı.'],
 ['a','Ayağını yorganına göre uzat.'],
 ['a','Acele işe şeytan karışır.'],
 ['a','Az olsun, öz olsun.'],
-['h','Güçlü kimse güreşte rakibini yenen değil, öfkelendiği zaman kendine hâkim olandır.','Buhârî, Müslim'],
+['h','Güçlü kimse, insanları güreşte yenen değil, bilakis öfke anında kendisine hâkim olandır.','Müslim, Birr, 107'],
 ['a','Gülme komşuna, gelir başına.'],
 ['a','Misafir umduğunu değil, bulduğunu yer.'],
 ['a','Bin bilsen de bir bilene danış.'],
-['a','Yuvayı dişi kuş yapar.'],
-['h','İnsanlara merhamet etmeyene Allah da merhamet etmez.','Buhârî, Müslim'],
+['a','Yuvayı yapan dişi kuştur.'],
+['h','İnsanlara merhamet etmeyene Allah merhamet etmez.','Tirmizî'],
 ['a','Ne ekersen onu biçersin.'],
-['a','Kervan yolda düzülür.'],
 ['a','Yalancının mumu yatsıya kadar yanar.'],
 ['a','Ak akçe kara gün içindir.'],
-['h','Müslüman, elinden ve dilinden Müslümanların zarar görmediği kimsedir.','Buhârî'],
+['h','Müslüman, diğer Müslümanların elinden ve dilinden selâmette olduğu (zarar görmediği) kimsedir.','Tirmizî, Îmân, 12'],
 ['a','Söz gümüşse sükût altındır.'],
 ['a','Üzüm üzüme baka baka kararır.'],
 ['a','Akıl akıldan üstündür.'],
 ['a','Ateş düştüğü yeri yakar.'],
-['h','Güzel söz sadakadır.','Buhârî, Müslim'],
+['h','Güzel söz sadakadır.','Buhârî'],
 ['a','Sütten ağzı yanan yoğurdu üfleyerek yer.'],
 ['a','Kendi düşen ağlamaz.'],
 ['a','Büyük lokma ye, büyük söz söyleme.'],
-['h','Allah’a ve ahiret gününe iman eden komşusuna ikram etsin.','Buhârî, Müslim']];
+['h','Allah’a ve âhiret gününe iman eden misafirine ikram etsin!','Buhârî, Rikâk, 23']];
 const AYN=['OCAK','ŞUBAT','MART','NİSAN','MAYIS','HAZİRAN','TEMMUZ','AĞUSTOS','EYLÜL','EKİM','KASIM','ARALIK'],GUNN=['PAZAR','PAZARTESİ','SALI','ÇARŞAMBA','PERŞEMBE','CUMA','CUMARTESİ'];
 let TKX=0;
 function yilGunu(d){return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,1))/864e5)+1}
@@ -920,7 +954,7 @@ function render(){
  $('#vname').textContent=S.name;{const h=new Date().getHours();$('#hi').textContent=(h>=5&&h<11?'Günaydın':h>=18||h<5?'İyi akşamlar':'Hoş geldin')+' hemşerim';$('#yazi').innerHTML='<span aria-hidden="true" style="font-weight:700">A+</span> '+['Yazıyı büyüt','Yazı büyük','Yazı en büyük'][+YAZI];$('#tema').innerHTML=TEMA==='light'?ic('moon')+' Gece görünümü':ic('sun')+' Gündüz görünümü'}$('#vsub').textContent=(S.sub||'')+(S.old?' · eski adı '+S.old+' (doğrulanacak)':'');vit();
  {const G=q?null:grpOf(tab),pn=S.items.filter(i=>i.st!=='ok'&&canSee(i)).length;$('#nav').innerHTML=`<div class="nv1">${GRUP.map(g=>`<button ${g[0]==='ana'?'data-git="index.html"':`data-tab="${g[3][0]}"`} class="${G&&G[0]===g[0]?'on':''}"${G&&G[0]===g[0]?' aria-current="true"':''}>${ic(g[2])}<span>${g[1]}</span></button>`).join('')}</div>${G&&G[3].length>1?`<div class="nv2">${G[3].filter(tabOk).map(t=>`<button data-tab="${t}" class="${t===tab||(tab==='aileg'&&t==='aileler')?'on':''}">${ic(TI[t])}${TAD[t]}${t==='yonetim'?' ('+pn+')':''}</button>`).join('')}</div>`:''}`}
  const side=$('#side');side.innerHTML=upcoming();side.hidden=!(tab==='duyuru'||innerWidth>=900);
- const H={lakap:'<h2>Bizim lakaplar</h2><p class="mut">Hatırladığın lakapları ya da kendi lakabını hikâyesiyle ekle. İncitici lakaplar yayına alınmaz.</p>'+list('lakap'),harita:mapView(),yemek:'<h2>Ninemizin yemekleri</h2><p class="mut">Eskilerin yaptığı yemekleri tarifiyle yaz: malzemeler, yapılışı, kimden öğrendin. İsteyen ekler, editör onaylar.</p>'+list('yemek'),sozluk:'<h2>Köyümüzün dili</h2><p class="mut">Köyde kullanılan kelimeler, deyimler ve söyleyişler; anlamı ve bir örnek cümleyle.</p>'+list('sozluk'),video:vidView(),duyuru:bugunBox()+sonVidBox()+takvimRow()+wxHTML()+resmiBox()+panoBox()+'<h2>Köyden haberler</h2>'+list('duyuru')+tiles(),galeri:galView(),anket:anketView(),istek:istekView(),belge:'<h2>Eski belgeler</h2><p class="mut">Eski tapu, nüfus kaydı, mektup gibi belgeler yılı ve kaynağıyla saklanır. Kimlik numarası gibi bilgiler karartılarak yüklenmeli.</p><p><button class="btn" id="newbelge">Belge ekle</button></p>'+list('belge'),ilan:ilanView(),takvim:calView(),hatira:'<h2>Anılarımız</h2><p class="mut">Köyle ilgili bir anını, hikâyeni ya da duygunu paylaş. Adın istersen görünür, istersen gizli kalır.</p><p><button class="btn" id="share">Anını paylaş</button></p>'+list('hatira'),tarih:'<h2>Köyümüzün tarihi</h2><p class="mut">Her bilgi kaynağıyla yazılır.</p>'+list('tarih'),aile:aileView(),anma:'<h2>Rahmetle anıyoruz</h2><p class="mut">Vefat edenleri hatırlıyoruz. Bilgiler ailelerinin izniyle yazılır.</p>'+list('anma')+'<h2>Mezarlık ve kabir bilgileri</h2><p class="mut">Kabirlerin yeri, doğum ve vefat yılları. Ailesinin izniyle yazılır.</p><p><button class="btn sm" id="newkabir">Kabir bilgisi ekle</button> <button class="btn sm ghost" data-goplace="4">Mezarlığı haritada gör</button></p>'+list('kabir'),mesaj:mesajView(),bildirim:tab==='bildirim'&&!q?bildirimView():'',profil:profilView(),gizlilik:gizlilikView(),gurbet:gurbetView(),rehber:rehberView(),ses:'<h2>Büyüklerin sesi</h2><p class="mut">Köy büyüklerinin anlattıklarını telefonunun ses kaydıyla kaydet, sonra buradan seç. Kaydetmeden önce anlatandan izin al.</p><p><button class="btn" id="newses">Ses kaydı ekle</button></p>'+list('ses'),yardim:'<h2>El ele, yardımlaşma</h2><p class="mut">İki bölüm var: ihtiyacı olan komşulara destek ve hep birlikte yapılan ortak işler.</p>'+needView()+'<h2>Ortak işler</h2><p class="mut">Hasta ziyareti, kış yakacağı, cenaze evine yemek, yol temizliği gibi ortak işler. Katılmak isteyen “Ben de varım” der.</p><p><button class="btn" id="newyardim">Dayanışma duyurusu ver</button></p>'+list('yardim'),destek:destekView(),aileler:aileView2(),uygulama:appView(),aileg:aileGView(),yonetim:adminView()};
+ const H={lakap:'<h2>Bizim lakaplar</h2><p class="mut">Hatırladığın lakapları ya da kendi lakabını hikâyesiyle ekle. İncitici lakaplar yayına alınmaz.</p>'+list('lakap'),harita:mapView(),yemek:'<h2>Ninemizin yemekleri</h2><p class="mut">Eskilerin yaptığı yemekleri tarifiyle yaz: malzemeler, yapılışı, kimden öğrendin. İsteyen ekler, editör onaylar.</p>'+list('yemek'),sozluk:'<h2>Köyümüzün dili</h2><p class="mut">Köyde kullanılan kelimeler, deyimler ve söyleyişler; anlamı ve bir örnek cümleyle.</p>'+list('sozluk'),video:vidView(),duyuru:bugunBox()+sonVidBox()+takvimRow()+wxHTML()+koyBilgi()+resmiBox()+panoBox()+'<h2>Köyden haberler</h2>'+list('duyuru')+tiles(),galeri:galView(),anket:anketView(),istek:istekView(),belge:'<h2>Eski belgeler</h2><p class="mut">Eski tapu, nüfus kaydı, mektup gibi belgeler yılı ve kaynağıyla saklanır. Kimlik numarası gibi bilgiler karartılarak yüklenmeli.</p><p><button class="btn" id="newbelge">Belge ekle</button></p>'+list('belge'),ilan:ilanView(),takvim:calView(),hatira:'<h2>Anılarımız</h2><p class="mut">Köyle ilgili bir anını, hikâyeni ya da duygunu paylaş. Adın istersen görünür, istersen gizli kalır.</p><p><button class="btn" id="share">Anını paylaş</button></p>'+list('hatira'),tarih:'<h2>Köyümüzün tarihi</h2><p class="mut">Her bilgi kaynağıyla yazılır.</p>'+list('tarih'),aile:aileView(),anma:'<h2>Rahmetle anıyoruz</h2><p class="mut">Vefat edenleri hatırlıyoruz. Bilgiler ailelerinin izniyle yazılır.</p>'+list('anma')+'<h2>Mezarlık ve kabir bilgileri</h2><p class="mut">Kabirlerin yeri, doğum ve vefat yılları. Ailesinin izniyle yazılır.</p><p><button class="btn sm" id="newkabir">Kabir bilgisi ekle</button> <button class="btn sm ghost" data-goplace="4">Mezarlığı haritada gör</button></p>'+list('kabir'),mesaj:mesajView(),bildirim:tab==='bildirim'&&!q?bildirimView():'',profil:profilView(),gizlilik:gizlilikView(),gurbet:gurbetView(),rehber:rehberView(),ses:'<h2>Büyüklerin sesi</h2><p class="mut">Köy büyüklerinin anlattıklarını telefonunun ses kaydıyla kaydet, sonra buradan seç. Kaydetmeden önce anlatandan izin al.</p><p><button class="btn" id="newses">Ses kaydı ekle</button></p>'+list('ses'),yardim:'<h2>El ele, yardımlaşma</h2><p class="mut">İki bölüm var: ihtiyacı olan komşulara destek ve hep birlikte yapılan ortak işler.</p>'+needView()+'<h2>Ortak işler</h2><p class="mut">Hasta ziyareti, kış yakacağı, cenaze evine yemek, yol temizliği gibi ortak işler. Katılmak isteyen “Ben de varım” der.</p><p><button class="btn" id="newyardim">Dayanışma duyurusu ver</button></p>'+list('yardim'),destek:destekView(),aileler:aileView2(),uygulama:appView(),aileg:aileGView(),yonetim:adminView()};
  setTimeout(tickClock,0);$('#main').innerHTML=(q?searchView():(H[tab]||''))+(GERCEK?'':'<p class="note">Bu bir deneme sürümüdür. Kişiler, tarihler ve olaylar örnektir. Eklediklerin sadece bu cihazda durur, kimseye gitmez.</p>');secDeco();
  $('#fab').hidden=!can('add')||['profil','gizlilik','bildirim','mesaj','yonetim','destek','uygulama','aileler'].includes(tab)||(tab==='video'&&!can('approve'));{const u=unread();$('#bell').textContent='Bildirimler'+(u?' ('+u+')':'');$('#me').textContent=member()?'Üyeliğim':'Üye ol'}
  const tk=S.items.filter(i=>['duyuru','is','pano','yardim'].includes(i.t)&&i.st==='ok'&&!i.closed&&i.date&&diff(i.date)>=0).sort((x,y)=>diff(x.date)-diff(y.date)).slice(0,8);
