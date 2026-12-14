@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=1200">
 <title>Ocaklı Köyü</title>
 <meta name="theme-color" content="#7a4a2a">
 <link rel="apple-touch-icon" href="simgeler/simge-192.png">
@@ -199,6 +199,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  .kr-foto{border-radius:6px;height:auto;aspect-ratio:3/4}
  .sayilar .kap{width:900px;margin-left:calc(50% - 450px)}
 }
+html{overflow-x:hidden}
+.hk-video img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:contrast(1.08) saturate(1.06) brightness(.98);-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,#000,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,#000,#000 93%,transparent);mask-composite:intersect}
 </style>
 </head>
 <body>
@@ -238,7 +240,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <p class="ab hk-metin">Ocaklı'nın dünden bugüne yolculuğu…<br>Köyümüzün adı, insanı, yerleşimi ve<br>geçmişiyle ilgili tüm bilgiler.</p>
   <a class="ab hk-dugme" href="#tarih">Tarihi İncele <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a>
  </div>
- <figure class="ab hk-video"><video id="hkVideo" muted autoplay loop playsinline preload="metadata" poster="img/sela-dik.jpg" aria-label="Ocaklı Çağlayanı akarken"><source src="img/sela-dik.mp4" type="video/mp4"></video></figure>
+ <figure class="ab hk-video"><video id="hkVideo" muted autoplay loop playsinline preload="auto" poster="img/sela-dik.jpg" aria-label="Ocaklı Çağlayanı akarken"><source src="img/sela-dik.mp4" type="video/mp4"></video></figure>
 </div></section>
 
 <section class="kartlar"><div class="kap">
@@ -321,7 +323,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 })();
 (function(){var v=document.getElementById('hkVideo');if(!v)return;
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();return;}
- var p=v.play();if(p&&p.catch)p.catch(function(){});
+ v.muted=true;v.defaultMuted=true;
+ function oynat(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+ function resme(){if(!v.parentNode)return;var r=new Image();r.src='img/sela-dik.webp';r.alt='Ocaklı Çağlayanı akarken';r.style.background='url(img/sela-dik.jpg) center/cover';v.parentNode.replaceChild(r,v);}
+ v.addEventListener('canplay',oynat);v.addEventListener('error',resme,true);
+ ['touchstart','scroll','click'].forEach(function(t){addEventListener(t,function(){if(v.paused)oynat();},{once:true,passive:true});});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.paused)oynat();});
+ oynat();
+ var ok=false;v.addEventListener('timeupdate',function(){if(v.currentTime>0)ok=true;});
+ setTimeout(function(){if(!ok)resme();},6000);
 })();
 // Köyümüzden kareler: büyük görünüm
 (function(){
