@@ -2,8 +2,8 @@
 // Kişisel veri (Supabase istekleri) önbelleğe alınmaz.
 // Sayfanın kendisi (index.html, ayar.js) ÖNCE İNTERNETTEN alınır; internet yoksa önbellekteki kopya açılır.
 // Böylece site güncellenince eski sürüm takılı kalmaz.
-const SURUM = 'ocakli-v7';
-const KABUK = ['./', 'index.html', 'manifest.webmanifest', 'veri/ayar.js',
+const SURUM = 'ocakli-v8';
+const KABUK = ['./', 'index.html', 'koy.html', 'manifest.webmanifest', 'veri/ayar.js',
   'simgeler/simge-192.png', 'simgeler/simge-512.png'];
 
 self.addEventListener('install', e => {
@@ -25,6 +25,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
   if (u.origin !== location.origin) return;            // hava, Supabase ve diğer siteler: hep canlı
+  if (u.pathname.endsWith('.mp4')) return;              // video önbelleğe alınmaz, hep internetten
   const sayfa = e.request.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html')
     || u.pathname.endsWith('.json') || u.pathname.endsWith('.js') || u.pathname.endsWith('.webmanifest');
   if (sayfa) {                                          // önce internet, olmazsa son kopya
