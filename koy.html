@@ -434,7 +434,7 @@ const PR=()=>KOPRU.aktif?KOPRU.perm:role;
 const DEPO=GERCEK?AYAR.supabaseAdres.replace(/\/$/,'')+'/storage/v1/object/public/gorseller/':'';
 const COMMONS='https://upload.wikimedia.org/wikipedia/commons/';
 // Sitenin kendi resimleri (img/...) de gösterilir
-const depoUrl=x=>!!DEPO&&typeof x==='string'&&(x.startsWith(DEPO)||x.startsWith(COMMONS)||/^img\/[a-z0-9-]+\.(webp|jpg)$/.test(x));
+const depoUrl=x=>!!DEPO&&typeof x==='string'&&(x.startsWith(DEPO)||x.startsWith(COMMONS)||/^img\/(koy\/)?[a-z0-9-]+\.(webp|jpg)$/.test(x));
 const ROLDB={admin:'admin',editor:'editor',uploader:'yukleyici',reader:'uye'},ROLEK={admin:'admin',editor:'editor',yukleyici:'uploader',uye:'reader'};
 const GIRISSIZ=GERCEK&&AYAR.giris==='yok';
 // Davet ya da şifre yenileme bağlantısıyla gelindiyse giriş sonrası "Şifreni belirle" penceresi açılır
