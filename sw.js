@@ -2,7 +2,7 @@
 // Kişisel veri (Supabase istekleri) önbelleğe alınmaz.
 // Sayfanın kendisi (index.html, ayar.js) ÖNCE İNTERNETTEN alınır; internet yoksa önbellekteki kopya açılır.
 // Böylece site güncellenince eski sürüm takılı kalmaz.
-const SURUM = 'ocakli-v8';
+const SURUM = 'ocakli-v9';
 const KABUK = ['./', 'index.html', 'koy.html', 'manifest.webmanifest', 'veri/ayar.js',
   'simgeler/simge-192.png', 'simgeler/simge-512.png'];
 
