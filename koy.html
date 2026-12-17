@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script src="veri/ayar.js"></script>
 <title>Ocaklı Köyü</title>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1b1510;--bg2:#271e16;--card:#30251b;--line:#4a3a2b;--ink:#f6ede0;--mut:#cdb9a0;--acc:#b5552a;--sup:#a6c97f;--warn:#eabd52;--sh:0 2px 10px #0006}
 [hidden]{display:none!important}
@@ -259,12 +259,26 @@ a#vname{color:inherit;text-decoration:none}
 .ksifre{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .ksifre form{max-width:420px;width:100%}
 .brand .logo{display:none}
+.gkapali #me,.gkapali #newilan,.gkapali #newfoto,.gkapali #newbelge,.gkapali #newgurbet,.gkapali #newistek,.gkapali #newkabir,.gkapali #newkisi,.gkapali #newses,.gkapali #newvid,.gkapali #newyardim,.gkapali #share,.gkapali #fab,.gkapali [data-fadd],.gkapali .card>.btn[data-tab=profil]{display:none!important}
+.top{align-items:center;padding:12px 16px}
+:root[data-theme=light] header .top{background:linear-gradient(#F7E8DE,#F5E5DA);box-shadow:0 2px 5px rgba(120,80,60,.12)}
+.u2{gap:14px;flex-wrap:nowrap}
+.u2-h1{margin:0;font-size:inherit;letter-spacing:0}
+.u2-marka{display:inline-block;text-align:center;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;line-height:1;color:var(--ink);text-decoration:none}
+.u2-marka b{display:block;font-size:28px;letter-spacing:1px}
+.u2-marka span{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:16px;letter-spacing:.5px}
+.u2-marka span:before,.u2-marka span:after{content:"";flex:1;height:1px;background:var(--mut)}
+.u2-cizgi{width:1.5px;align-self:stretch;background:var(--mut);opacity:.7}
+.u2-yer{font-family:'Libre Baskerville',Georgia,serif;line-height:1.35;font-size:15px;color:var(--ink)}
+.u2-yer b{display:block;font-weight:400}
+.u2-yer i{display:block}
+.top .hb .btn{font-family:'Libre Baskerville',Georgia,serif}
 </style>
 </head>
 <body>
 <header>
 <div class="top">
-<div class="brand"><div class="logo" title="Logo yeri">Logo<br>yeri</div><div><h1><a id="vname" href="index.html">Ocaklı</a></h1><p class="hi" id="hi">Hoş geldin hemşerim</p><p id="vsub">Tokat, Pazar</p></div></div>
+<div class="brand u2"><h1 class="u2-h1"><a class="u2-marka" href="index.html" aria-label="Ocaklı Köyü ana sayfa"><b id="vname">OCAKLI</b><span>KÖYÜ</span></a></h1><i class="u2-cizgi" aria-hidden="true"></i><div class="u2-yer"><b>Tokat <span aria-hidden="true">&nbsp;•&nbsp;</span> Pazar</b><i>Köyümüzün hafızası</i></div><p class="hi" id="hi" hidden></p><p id="vsub" hidden></p></div>
 <div class="hb"><button class="btn sm ghost" id="yazi">Yazıyı büyüt</button><button class="btn sm ghost" id="tema">Gece görünümü</button><button class="btn sm ghost" data-tab="bildirim" id="bell">Bildirimler</button><button class="btn sm ghost" data-tab="profil" id="me">Üyeliğim</button></div>
 <label class="rolebox">Kim olarak bakıyorsun (demo)
 <select id="role"><option value="admin">TEK1 (Yönetici)</option><option value="editor">Muhtar (Editör)</option><option value="uploader">Köydeki arkadaş (Yükleyici)</option><option value="reader">Ziyaretçi (Okuyucu)</option></select></label>
@@ -445,7 +459,7 @@ function kItem(r,ad){
  const g=r.gorseller||[];if(g[0])it.img=g[0];if(g.length>1)it.imgs=g.slice(1);
  if(r.gorunurluk==='uyeler')it.gor='uye';else if(r.gorunurluk==='aile'){it.gor='aile';it.fam=r.aile_id}
  if(r.one_cikan)it.feat=true;if(r.kapali)it.closed=true;
- const a=ad[r.ekleyen]||{};it.ow={role:r.ekleyen,n:a.ad||'',pub:!!a.ad_gorunsun};
+ const a=ad[r.ekleyen]||{};it.ow=r.ekleyen?{role:r.ekleyen,n:a.ad||'',pub:!!a.ad_gorunsun}:{role:'yonetim',n:'Yönetim',pub:true};
  it.lk={};(r.begeniler||[]).forEach(b=>it.lk[b.kisi]=1);
  it.sup={};(r.destekler||[]).forEach(b=>it.sup[b.kisi]=1);
  (r.yorumlar||[]).forEach(y=>{if(y.silindi)KOPRU.silinenYorum.add(y.id)});const Y=(r.yorumlar||[]).filter(y=>!y.silindi).sort((x,y)=>x.id-y.id),cm=y=>({id:y.id,role:y.yazan,txt:y.metin,at:kZaman(y.olusturma),rep:[]});
@@ -896,7 +910,7 @@ function card(i){
 function list(t){const a=S.items.filter(i=>i.t===t&&seen(i)&&hit(i));
  if(t==='duyuru')a.sort((x,y)=>{const dx=diff(x.date),dy=diff(y.date);return (dx<0)-(dy<0)||(dx<0?dy-dx:dx-dy)});
  else a.sort((x,y)=>String(y.year||y.date||'').localeCompare(String(x.year||x.date||'')));
- return a.map(card).join('')||'<p class="mut">Burada henüz bir şey yok.</p>'}
+ return a.map(card).join('')||(GERCEK&&!KOPRU.yuklendi&&!KOPRU.ornekMod?'<p class="mut">Yükleniyor…</p>':'<p class="mut">Burada henüz bir şey yok.</p>')}
 function upcoming(){const a=S.items.filter(i=>i.t==='duyuru'&&i.st==='ok'&&i.date&&diff(i.date)>=0).sort((x,y)=>diff(x.date)-diff(y.date)).slice(0,5);
  return `<h2>Yaklaşan günler</h2><div class="up">${a.map(i=>`<div class="ev" data-open="${i.id}" style="cursor:pointer"><div class="cnt"><b>${diff(i.date)}</b><span>gün</span></div><div><b>${esc(i.title)}</b><br><small>${esc(KINDS[i.k])} · ${fmt(i.date)}</small>${i.dg&&(i.dg.db||i.dg.gb)?`<br><small>Babaları: ${esc([i.dg.db,i.dg.gb].filter(Boolean).join(' ve '))}</small>`:''}${i.kina?`<br><small>Kına: ${fmt(i.kina)}</small>`:''}${i.not?`<br><small>${esc(i.not)}</small>`:''}</div></div>`).join('')||'<p class="mut">Yaklaşan etkinlik yok.</p>'}</div><p style="margin-top:12px"><button class="btn ghost sm" id="notif">Bildirimleri aç</button></p>`}
 function calView(){const y=calM.getFullYear(),m=calM.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),ev={};
@@ -959,12 +973,12 @@ function adminView(){if(!can('approve'))return '<p class="mut">Bu bölümü sade
  <h2>Köyün adı</h2><form id="nf" class="row"><input name="n" value="${esc(S.name)}" required maxlength="60"><button class="btn">Kaydet</button></form>
  ${GERCEK?'':`<h2>Deneme verileri</h2><button class="btn ghost" id="reset">${resetArm?'Emin misin? Dokun, sıfırla':'Demoyu baştan başlat (sadece demoda var)'}</button>`}`:''}`}
 function render(){
- $('#vname').textContent=S.name;{const h=new Date().getHours();$('#hi').textContent=(h>=5&&h<11?'Günaydın':h>=18||h<5?'İyi akşamlar':'Hoş geldin')+' hemşerim';$('#yazi').innerHTML='<span aria-hidden="true" style="font-weight:700">A+</span> '+['Yazıyı büyüt','Yazı büyük','Yazı en büyük'][+YAZI];$('#tema').innerHTML=TEMA==='light'?ic('moon')+' Gece görünümü':ic('sun')+' Gündüz görünümü'}$('#vsub').textContent=(S.sub||'')+(S.old?' · eski adı '+S.old+' (doğrulanacak)':'');vit();
+ $('#vname').textContent=String(S.name||'').toLocaleUpperCase('tr-TR');{const h=new Date().getHours();$('#hi').textContent=(h>=5&&h<11?'Günaydın':h>=18||h<5?'İyi akşamlar':'Hoş geldin')+' hemşerim';$('#yazi').innerHTML='<span aria-hidden="true" style="font-weight:700">A+</span> '+['Yazıyı büyüt','Yazı büyük','Yazı en büyük'][+YAZI];$('#tema').innerHTML=TEMA==='light'?ic('moon')+' Gece görünümü':ic('sun')+' Gündüz görünümü'}$('#vsub').textContent=(S.sub||'')+(S.old?' · eski adı '+S.old+' (doğrulanacak)':'');vit();
  {const G=q?null:grpOf(tab),pn=S.items.filter(i=>i.st!=='ok'&&canSee(i)).length;$('#nav').innerHTML=`<div class="nv1">${GRUP.map(g=>`<button ${g[0]==='ana'?'data-git="index.html"':`data-tab="${g[3][0]}"`} class="${G&&G[0]===g[0]?'on':''}"${G&&G[0]===g[0]?' aria-current="true"':''}>${ic(g[2])}<span>${g[1]}</span></button>`).join('')}</div>${G&&G[3].length>1?`<div class="nv2">${G[3].filter(tabOk).map(t=>`<button data-tab="${t}" class="${t===tab||(tab==='aileg'&&t==='aileler')?'on':''}">${ic(TI[t])}${TAD[t]}${t==='yonetim'?' ('+pn+')':''}</button>`).join('')}</div>`:''}`}
  const side=$('#side');side.innerHTML=upcoming();side.hidden=!(tab==='duyuru'||innerWidth>=900);
  const H={lakap:'<h2>Bizim lakaplar</h2><p class="mut">Hatırladığın lakapları ya da kendi lakabını hikâyesiyle ekle. İncitici lakaplar yayına alınmaz.</p>'+list('lakap'),harita:mapView(),yemek:'<h2>Ninemizin yemekleri</h2><p class="mut">Eskilerin yaptığı yemekleri tarifiyle yaz: malzemeler, yapılışı, kimden öğrendin. İsteyen ekler, editör onaylar.</p>'+list('yemek'),sozluk:'<h2>Köyümüzün dili</h2><p class="mut">Köyde kullanılan kelimeler, deyimler ve söyleyişler; anlamı ve bir örnek cümleyle.</p>'+list('sozluk'),video:vidView(),duyuru:bugunBox()+sonVidBox()+takvimRow()+wxHTML()+koyBilgi()+resmiBox()+panoBox()+'<h2>Köyden haberler</h2>'+list('duyuru')+tiles(),galeri:galView(),anket:anketView(),istek:istekView(),belge:'<h2>Eski belgeler</h2><p class="mut">Eski tapu, nüfus kaydı, mektup gibi belgeler yılı ve kaynağıyla saklanır. Kimlik numarası gibi bilgiler karartılarak yüklenmeli.</p><p><button class="btn" id="newbelge">Belge ekle</button></p>'+list('belge'),ilan:ilanView(),takvim:calView(),hatira:'<h2>Anılarımız</h2><p class="mut">Köyle ilgili bir anını, hikâyeni ya da duygunu paylaş. Adın istersen görünür, istersen gizli kalır.</p><p><button class="btn" id="share">Anını paylaş</button></p>'+list('hatira'),tarih:'<h2>Köyümüzün tarihi</h2><p class="mut">Her bilgi kaynağıyla yazılır.</p>'+list('tarih'),aile:aileView(),anma:'<h2>Rahmetle anıyoruz</h2><p class="mut">Vefat edenleri hatırlıyoruz. Bilgiler ailelerinin izniyle yazılır.</p>'+list('anma')+'<h2>Mezarlık ve kabir bilgileri</h2><p class="mut">Kabirlerin yeri, doğum ve vefat yılları. Ailesinin izniyle yazılır.</p><p><button class="btn sm" id="newkabir">Kabir bilgisi ekle</button> <button class="btn sm ghost" data-goplace="4">Mezarlığı haritada gör</button></p>'+list('kabir'),mesaj:mesajView(),bildirim:tab==='bildirim'&&!q?bildirimView():'',profil:profilView(),gizlilik:gizlilikView(),gurbet:gurbetView(),rehber:rehberView(),ses:'<h2>Büyüklerin sesi</h2><p class="mut">Köy büyüklerinin anlattıklarını telefonunun ses kaydıyla kaydet, sonra buradan seç. Kaydetmeden önce anlatandan izin al.</p><p><button class="btn" id="newses">Ses kaydı ekle</button></p>'+list('ses'),yardim:'<h2>El ele, yardımlaşma</h2><p class="mut">İki bölüm var: ihtiyacı olan komşulara destek ve hep birlikte yapılan ortak işler.</p>'+needView()+'<h2>Ortak işler</h2><p class="mut">Hasta ziyareti, kış yakacağı, cenaze evine yemek, yol temizliği gibi ortak işler. Katılmak isteyen “Ben de varım” der.</p><p><button class="btn" id="newyardim">Dayanışma duyurusu ver</button></p>'+list('yardim'),destek:destekView(),aileler:aileView2(),uygulama:appView(),aileg:aileGView(),yonetim:adminView()};
  setTimeout(tickClock,0);$('#main').innerHTML=(q?searchView():(H[tab]||''))+(GERCEK?'':'<p class="note">Bu bir deneme sürümüdür. Kişiler, tarihler ve olaylar örnektir. Eklediklerin sadece bu cihazda durur, kimseye gitmez.</p>');secDeco();
- $('#fab').hidden=!can('add')||['profil','gizlilik','bildirim','mesaj','yonetim','destek','uygulama','aileler'].includes(tab)||(tab==='video'&&!can('approve'));{const u=unread();$('#bell').textContent='Bildirimler'+(u?' ('+u+')':'');$('#me').textContent=member()?'Üyeliğim':'Üye ol'}
+ $('#fab').hidden=!can('add')||['profil','gizlilik','bildirim','mesaj','yonetim','destek','uygulama','aileler'].includes(tab)||(tab==='video'&&!can('approve'));{const u=unread();$('#bell').textContent='Bildirimler'+(u?' ('+u+')':'');$('#me').textContent=member()?'Üyeliğim':'Üye ol';document.documentElement.classList.toggle('gkapali',!!(GERCEK&&GIRISSIZ&&!KOPRU.uid))}
  const tk=S.items.filter(i=>['duyuru','is','pano','yardim'].includes(i.t)&&i.st==='ok'&&!i.closed&&i.date&&diff(i.date)>=0).sort((x,y)=>diff(x.date)-diff(y.date)).slice(0,8);
  const tn=(S.needs||[]).filter(n=>n.st==='acik').sort((a,b)=>(a.acil==='acil'?0:1)-(b.acil==='acil'?0:1)).slice(0,3);
  const tkc=i=>i.t==='duyuru'?(TC[i.k]||TC.genel):TC[i.t],tkl=i=>i.t==='duyuru'?KINDS[i.k]:i.t==='is'?'İş ilanı':i.t==='yardim'?'Dayanışma':(PK[i.pk]||'İlan');
