@@ -2,9 +2,9 @@
 // Kişisel veri (Supabase istekleri) önbelleğe alınmaz.
 // Sayfanın kendisi (index.html, ayar.js) ÖNCE İNTERNETTEN alınır; internet yoksa önbellekteki kopya açılır.
 // Böylece site güncellenince eski sürüm takılı kalmaz.
-const SURUM = 'ocakli-v9';
+const SURUM = 'ocakli-v10';
 const KABUK = ['./', 'index.html', 'koy.html', 'manifest.webmanifest', 'veri/ayar.js',
-  'simgeler/simge-192.png', 'simgeler/simge-512.png'];
+  'simgeler/ocakli-192.png', 'simgeler/ocakli-512.png', 'img/logo-ocakli.webp'];
 
 self.addEventListener('install', e => {
   // cache:'reload' = tarayıcının kendi önbelleğini atla, dosyanın en yenisini al
